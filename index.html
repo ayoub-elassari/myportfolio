@@ -1196,9 +1196,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">HTML & CSS Template 1</h3>
-            <p class="text-gray-600 mb-4">Clean implementation of a responsive web template.</p>
-            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE1/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="4">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.4.title">HTML & CSS Template 1</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.4.description">Clean implementation of a responsive web template.</p>
+            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE1/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="4" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -1216,9 +1216,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">HTML & CSS Template 2</h3>
-            <p class="text-gray-600 mb-4">Modern layout usage for landing pages.</p>
-            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE2/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="5">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.5.title">HTML & CSS Template 2</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.5.description">Modern layout usage for landing pages.</p>
+            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE2/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="5" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -1236,9 +1236,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">HTML & CSS Template 3</h3>
-            <p class="text-gray-600 mb-4">Creative design patterns with pure CSS.</p>
-            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE3/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="6">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.6.title">HTML & CSS Template 3</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.6.description">Creative design patterns with pure CSS.</p>
+            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE3/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="6" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -1256,9 +1256,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">HTML & CSS Template 4</h3>
-            <p class="text-gray-600 mb-4">Advanced responsive techniques.</p>
-            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE4/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="7">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.7.title">HTML & CSS Template 4</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.7.description">Advanced responsive techniques.</p>
+            <a href="https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE4/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="7" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -1276,9 +1276,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">Node.js API</h3>
-            <p class="text-gray-600 mb-4">Backend API deployment. Check /api-docs for endpoints.</p>
-            <a href="https://node-js-api-702u.onrender.com" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="8">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.8.title">Node.js API</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.8.description">Backend API deployment. Check /api-docs for endpoints.</p>
+            <a href="https://node-js-api-702u.onrender.com" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="8" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -1296,9 +1296,9 @@
             </div>
           </div>
           <div class="p-6">
-            <h3 class="text-xl font-bold text-gray-800 mb-2">Task Manager</h3>
-            <p class="text-gray-600 mb-4">Task management application with Swagger documentation.</p>
-            <a href="https://taskmanger-tjxl.onrender.com/" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="9">View Details →</a>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.9.title">Task Manager</h3>
+            <p class="text-gray-600 mb-4" data-key="projects.9.description">Task management application with Swagger documentation.</p>
+            <a href="https://task-manager-swagger.onrender.com" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="9" data-key="projects.viewDetails">View Details →</a>
           </div>
         </div>
 
@@ -5841,14 +5841,66 @@
               }
           });
 
-          // Update Text Content
+          // Update Text Content (Elements with data-key)
           document.querySelectorAll("[data-key]").forEach(elem => {
               const key = elem.getAttribute("data-key");
               if (translations[lang] && translations[lang][key]) {
                   elem.textContent = translations[lang][key];
+              } else if (key.startsWith("projects.") && key.includes(".") && key.split(".").length >= 3) {
+                  // Dynamic lookup: projects.ID.field (e.g., projects.4.title)
+                  const parts = key.split(".");
+                  const pId = parts[1];
+                  const field = parts[2];
+                  const project = projectData[pId];
+                  
+                  if (project) {
+                      if (field === "title" && project.titles) {
+                          elem.textContent = project.titles[lang] || project.titles["en"] || "";
+                      } else if (field === "description" && project.descriptions) {
+                          elem.textContent = project.descriptions[lang] || project.descriptions["en"] || "";
+                      } else if (field === "techTitle" && project.categories) {
+                          elem.textContent = project.categories[lang] || project.categories["en"] || "";
+                      }
+                  }
               } else if (translations["en"][key]) {
                    // Fallback to EN
                    elem.textContent = translations["en"][key];
+              }
+          });
+          
+          // Update Project Cards dynamically
+          document.querySelectorAll(".project-card").forEach(card => {
+              const viewBtn = card.querySelector(".view-details");
+              if (!viewBtn) return;
+              
+              const pId = viewBtn.getAttribute("data-project");
+              const project = projectData[pId];
+              if (!project) return;
+
+              // Update Title
+              const head = card.querySelector("h3:not(.text-white)"); // Inside p-6
+              if (head && !head.hasAttribute("data-key")) {
+                  head.textContent = project.titles[lang] || project.titles['en'] || "";
+              }
+
+              // Update Description
+              const bodyText = card.querySelector("p:not(.text-gray-300)"); // Inside p-6
+              if (bodyText && !bodyText.hasAttribute("data-key")) {
+                  bodyText.textContent = project.descriptions[lang] || project.descriptions['en'] || "";
+              }
+
+              // Update Overlay Category
+              const overlay = card.querySelector(".project-info h3");
+              if (overlay && !overlay.hasAttribute("data-key")) {
+                  overlay.textContent = project.categories[lang] || project.categories['en'] || "";
+              }
+              
+              // Update View Details link
+              if (viewBtn && !viewBtn.hasAttribute("data-key")) {
+                  const s = (translations[lang] && translations[lang]['projects.viewDetails']) 
+                                  || (translations['en'] && translations['en']['projects.viewDetails']) 
+                                  || "View Details →";
+                  viewBtn.textContent = s;
               }
           });
           

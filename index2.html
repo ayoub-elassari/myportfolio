@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Interactive Browser</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid #667eea;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #667eea; }
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .project-card:hover .project-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .stagger-delay-1 { animation-delay: 0.1s; }
+        .stagger-delay-2 { animation-delay: 0.2s; }
+        .stagger-delay-3 { animation-delay: 0.3s; }
+        .stagger-delay-4 { animation-delay: 0.4s; }
+        .stagger-delay-5 { animation-delay: 0.5s; }
+        
+        .opacity-0 { opacity: 0; }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideUp 0.5s ease-out;
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f1f1f1;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .modal-close:hover {
+            background: #e5e5e5;
+            transform: rotate(90deg);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 1.5s ease-out;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            position: relative;
+        }
+        
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 120px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 100;
+        }
+        
+        .lang-dropdown.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .lang-option {
+            padding: 10px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        
+        .lang-option:hover {
+            background: #f7f7f7;
+        }
+        
+        .lang-option.active {
+            background: #f0f0f0;
+            font-weight: 600;
+        }
+        
+        .lang-flag {
+            width: 24px;
+            height: 16px;
+            margin-right: 10px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+        
+        .lang-current {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .lang-current:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .lang-current-text {
+            margin-left: 8px;
+            font-weight: 500;
+        }
+        
+        /* Mobile Menu - FIXED */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        .mobile-menu-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .mobile-nav a {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: all 0.3s;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .mobile-nav a:hover {
+            background: #f7f7f7;
+            color: #667eea;
+        }
+        
+        .mobile-lang-switcher {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .mobile-lang-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .mobile-lang-option {
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            color: #333;
+        }
+        
+        .mobile-lang-option:hover {
+            background: #f7f7f7;
+        }
+        
+        .mobile-lang-option.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        /* Fix for close button */
+        #closeMobileMenu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        #closeMobileMenu:hover {
+            color: #667eea;
+        }
+        
+        /* Full Browser Demo Styles - SINGLE VIEW */
+        .browser-demo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 1100;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .browser-demo.active {
+            display: block;
+        }
+        
+        .browser-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .browser-header {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+        }
+        
+        .browser-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .browser-controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .browser-btn {
+            background: #444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .browser-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+        }
+        
+        .browser-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .browser-btn.primary:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+        
+        .browser-close {
+            background: #444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            border: none;
+        }
+        
+        .browser-close:hover {
+            background: #ff5f57;
+            transform: rotate(90deg);
+        }
+        
+        .browser-toolbar {
+            background: #3d3d3d;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .browser-url-bar {
+            flex: 1;
+            background: #2d2d2d;
+            border: 1px solid #555;
+            border-radius: 20px;
+            padding: 10px 20px;
+            color: white;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .browser-url-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: monospace;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        
+        .browser-nav-btn {
+            background: #444;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .browser-nav-btn:hover {
+            background: #555;
+        }
+        
+        .browser-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .browser-nav-btn:disabled:hover {
+            background: #444;
+        }
+        
+        /* Device Size Selector - Now in main toolbar */
+        .device-size-selector {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 20px;
+            background: #2d2d2d;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        
+        .device-btn {
+            background: transparent;
+            color: #aaa;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .device-btn:hover {
+            background: #444;
+            color: white;
+        }
+        
+        .device-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .device-btn .device-tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #222;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .device-btn:hover .device-tooltip {
+            opacity: 1;
+            visibility: visible;
+            bottom: -35px;
+        }
+        
+        .browser-body {
+            flex: 1;
+            display: flex;
+            background: #1a1a1a;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Single Browser Frame */
+        .browser-frame {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        /* Single Device Frame */
+        .device-frame {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            display: none;
+        }
+        
+        .device-frame.active {
+            display: block;
+            animation: deviceFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes deviceFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .device-frame.desktop {
+            width: 1200px;
+            height: 800px;
+            max-width: 100%;
+            max-height: calc(100% - 60px);
+        }
+        
+        .device-frame.laptop {
+            width: 900px;
+            height: 600px;
+            max-width: 100%;
+            max-height: calc(100% - 60px);
+        }
+        
+        .device-frame.tablet {
+            width: 600px;
+            height: 800px;
+            max-width: 100%;
+            max-height: calc(100% - 60px);
+        }
+        
+        .device-frame.mobile {
+            width: 320px;
+            height: 600px;
+            border-radius: 20px;
+            background: #222;
+            padding: 10px;
+            max-width: 100%;
+            max-height: calc(100% - 60px);
+        }
+        
+        .device-frame.mobile .device-screen {
+            border-radius: 10px;
+        }
+        
+        .device-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .device-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 25px;
+            background: #222;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+        
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .browser-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+        
+        .browser-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(102, 126, 234, 0.3);
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .browser-error {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #888;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 10px;
+            max-width: 400px;
+        }
+        
+        .browser-error i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ff5f57;
+        }
+        
+        .browser-dimensions {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+        
+        /* Browser Tabs */
+        .browser-tabs {
+            display: flex;
+            gap: 5px;
+            margin-left: 20px;
+            overflow-x: auto;
+            max-width: 300px;
+        }
+        
+        .browser-tab {
+            background: #444;
+            color: #aaa;
+            padding: 8px 15px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        
+        .browser-tab:hover {
+            background: #555;
+        }
+        
+        .browser-tab.active {
+            background: #2d2d2d;
+            color: white;
+        }
+        
+        .tab-close {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+        }
+        
+        .tab-close:hover {
+            background: #ff5f57;
+        }
+        
+        .add-tab {
+            background: #444;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-tab:hover {
+            background: #555;
+            transform: rotate(90deg);
+        }
+        
+        /* Demo Projects Gallery */
+        .demo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 30px;
+            max-height: 100%;
+            overflow-y: auto;
+            background: #1a1a1a;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 30;
+        }
+        
+        .demo-project {
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .demo-project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-project-thumb {
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .demo-project-info {
+            padding: 10px;
+        }
+        
+        .demo-project-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .demo-project-url {
+            color: #888;
+            font-size: 0.8rem;
+            font-family: monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        /* Device rotation button (for mobile view) */
+        .rotate-device {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 20;
+        }
+        
+        .rotate-device:hover {
+            background: rgba(102, 126, 234, 0.9);
+            transform: rotate(90deg);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .browser-tabs {
+                display: none;
+            }
+            
+            .browser-frame {
+                padding: 10px;
+            }
+            
+            .device-frame.desktop,
+            .device-frame.laptop,
+            .device-frame.tablet,
+            .device-frame.mobile {
+                width: 100%;
+                height: calc(100% - 20px);
+            }
+            
+            .device-size-selector {
+                margin-left: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">Portfolio<span class="text-purple-600">.</span></a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium transition-colors" data-key="nav.home">Home</a>
+                <a href="#projects" class="text-gray-700 hover:text-purple-600 font-medium transition-colors" data-key="nav.projects">Projects</a>
+                <a href="#about" class="text-gray-700 hover:text-purple-600 font-medium transition-colors" data-key="nav.about">About</a>
+                <a href="#contact" class="text-gray-700 hover:text-purple-600 font-medium transition-colors" data-key="nav.contact">Contact</a>
+                
+                <!-- Desktop Language Switcher -->
+                <div class="lang-switcher">
+                    <div class="lang-current">
+                        <img src="https://flagcdn.com/w20/gb.png" class="lang-flag" alt="English">
+                        <span class="lang-current-text">EN</span>
+                        <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                    </div>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" data-lang="en">
+                            <img src="https://flagcdn.com/w20/gb.png" class="lang-flag" alt="English">
+                            <span>English</span>
+                        </div>
+                        <div class="lang-option" data-lang="fr">
+                            <img src="https://flagcdn.com/w20/fr.png" class="lang-flag" alt="Français">
+                            <span>Français</span>
+                        </div>
+                        <div class="lang-option" data-lang="de">
+                            <img src="https://flagcdn.com/w20/de.png" class="lang-flag" alt="Deutsch">
+                            <span>Deutsch</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="md:hidden text-gray-700 hover:text-purple-600 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <button id="closeMobileMenu" class="absolute top-6 right-6 text-gray-600 hover:text-purple-600">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+        
+        <div class="mobile-nav">
+            <a href="#home" class="text-gray-800 hover:text-purple-600" data-key="nav.home">Home</a>
+            <a href="#projects" class="text-gray-800 hover:text-purple-600" data-key="nav.projects">Projects</a>
+            <a href="#about" class="text-gray-800 hover:text-purple-600" data-key="nav.about">About</a>
+            <a href="#contact" class="text-gray-800 hover:text-purple-600" data-key="nav.contact">Contact</a>
+        </div>
+        
+        <div class="mobile-lang-switcher">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4" data-key="mobile.language">Language</h3>
+            <div class="mobile-lang-options">
+                <div class="mobile-lang-option active" data-lang="en">
+                    <img src="https://flagcdn.com/w20/gb.png" class="lang-flag" alt="English">
+                    <span>English</span>
+                </div>
+                <div class="mobile-lang-option" data-lang="fr">
+                    <img src="https://flagcdn.com/w20/fr.png" class="lang-flag" alt="Français">
+                    <span>Français</span>
+                </div>
+                <div class="mobile-lang-option" data-lang="de">
+                    <img src="https://flagcdn.com/w20/de.png" class="lang-flag" alt="Deutsch">
+                    <span>Deutsch</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest of the HTML remains the same as before for Hero, Projects, About, Contact sections -->
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 fade-in">
+                    <div class="mb-4">
+                        <span class="bg-white/20 text-sm px-4 py-2 rounded-full" data-key="hero.greeting">Hello, I'm</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4" data-key="hero.name">Alex Morgan</h1>
+                    <div class="typewriter text-2xl md:text-3xl mb-6 text-purple-200" data-key="hero.title">Creative Developer & Designer</div>
+                    <p class="text-lg mb-8 text-gray-200 max-w-lg" data-key="hero.description">I craft digital experiences with elegant design and seamless functionality. My portfolio showcases a collection of projects that blend creativity with technology.</p>
+                    <div class="flex space-x-4">
+                        <a href="#projects" class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-shadow" data-key="hero.viewProjects">View Projects</a>
+                        <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition-colors" data-key="hero.contactMe">Contact Me</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative w-80 h-80">
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full floating"></div>
+                        <div class="absolute inset-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full floating" style="animation-delay: 0.5s;"></div>
+                        <div class="absolute inset-8 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-code text-6xl text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 slide-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4" data-key="projects.title">Featured Projects</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto" data-key="projects.subtitle">Explore my recent work that combines innovative design with cutting-edge technology.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-1">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-white text-6xl"></i>
+                        </div>
+                        <div class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500">
+                            <div>
+                                <h3 class="text-white text-xl font-bold" data-key="projects.1.techTitle">Mobile App UI</h3>
+                                <p class="text-gray-300 mt-2">React Native, Figma</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.1.title">FinTech Mobile App</h3>
+                        <p class="text-gray-600 mb-4" data-key="projects.1.description">A financial management app with intuitive UI and seamless user experience for budgeting and investment tracking.</p>
+                        <a href="#" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="1" data-key="projects.viewDetails">View Details →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-2">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center">
+                            <i class="fas fa-shopping-cart text-white text-6xl"></i>
+                        </div>
+                        <div class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500">
+                            <div>
+                                <h3 class="text-white text-xl font-bold" data-key="projects.2.techTitle">E-commerce Platform</h3>
+                                <p class="text-gray-300 mt-2">Vue.js, Node.js, MongoDB</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.2.title">Artisan Marketplace</h3>
+                        <p class="text-gray-600 mb-4" data-key="projects.2.description">A full-featured e-commerce platform connecting artisans with customers worldwide, featuring custom storefronts.</p>
+                        <a href="#" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="2" data-key="projects.viewDetails">View Details →</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-3">
+                    <div class="relative h-56 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-6xl"></i>
+                        </div>
+                        <div class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500">
+                            <div>
+                                <h3 class="text-white text-xl font-bold" data-key="projects.3.techTitle">Data Visualization</h3>
+                                <p class="text-gray-300 mt-2">D3.js, Python, Flask</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.3.title">Climate Data Dashboard</h3>
+                        <p class="text-gray-600 mb-4" data-key="projects.3.description">Interactive dashboard visualizing global climate data with real-time updates and predictive analytics.</p>
+                        <a href="#" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="3" data-key="projects.viewDetails">View Details →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- More Projects Button -->
+            <div class="text-center mt-12 slide-up stagger-delay-4">
+                <button id="loadMore" class="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all transform hover:-translate-y-1" data-key="projects.loadMore">
+                    Load More Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <div class="relative">
+                        <div class="w-72 h-72 mx-auto bg-gradient-to-r from-blue-400 to-purple-500 rounded-full overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"></div>
+                            <div class="absolute inset-8 bg-white rounded-full flex items-center justify-center">
+                                <i class="fas fa-user-tie text-6xl text-purple-600"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 w-48 h-48 bg-gradient-to-r from-pink-400 to-orange-400 rounded-full -z-10 floating"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-12 slide-up">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-6" data-key="about.title">About Me</h2>
+                    <p class="text-gray-600 mb-6" data-key="about.description">I'm a passionate developer and designer with over 5 years of experience creating digital products that are both beautiful and functional. My approach combines user-centered design with robust technical implementation.</p>
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4" data-key="about.skills">Skills & Technologies</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full">UI/UX Design</span>
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full">React</span>
+                            <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full">Vue.js</span>
+                            <span class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full">JavaScript</span>
+                            <span class="bg-pink-100 text-pink-800 px-4 py-2 rounded-full">Tailwind CSS</span>
+                            <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full">Node.js</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-800" data-key="about.contact">
+                        Get in touch <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 slide-up">
+                <h2 class="text-4xl font-bold mb-4" data-key="contact.title">Let's Work Together</h2>
+                <p class="text-xl text-purple-200 max-w-2xl mx-auto" data-key="contact.subtitle">Have a project in mind? I'd love to hear about it. Send me a message and let's create something amazing.</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-xl slide-up stagger-delay-1">
+                <form id="contactForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-white mb-2" data-key="contact.form.name">Your Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent" placeholder="John Doe" data-key="contact.form.namePlaceholder">
+                        </div>
+                        <div>
+                            <label class="block text-white mb-2" data-key="contact.form.email">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent" placeholder="hello@example.com" data-key="contact.form.emailPlaceholder">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-white mb-2" data-key="contact.form.message">Message</label>
+                        <textarea class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent h-40" placeholder="Tell me about your project..." data-key="contact.form.messagePlaceholder"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-purple-700 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors" data-key="contact.form.submit">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="flex justify-center space-x-8 mt-12">
+                <a href="#" class="text-white hover:text-purple-300 text-2xl">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="text-white hover:text-purple-300 text-2xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-white hover:text-purple-300 text-2xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-white hover:text-purple-300 text-2xl">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400" data-key="footer.copyright">© 2023 Alex Morgan. All rights reserved.</p>
+            <p class="text-gray-500 mt-2" data-key="footer.tagline">Crafted with passion and attention to detail.</p>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close">
+                <i class="fas fa-times text-xl text-gray-700"></i>
+            </div>
+            
+            <div id="modalContent">
+                <!-- Content will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Browser Demo Modal - SINGLE VIEW -->
+    <div id="browserDemo" class="browser-demo">
+        <div class="browser-container">
+            <!-- Browser Header -->
+            <div class="browser-header">
+                <div class="browser-title">
+                    <i class="fas fa-globe"></i>
+                    <span id="browserProjectTitle">Project Browser</span>
+                </div>
+                <div class="browser-controls">
+                    <button class="browser-btn" id="browserProjects">
+                        <i class="fas fa-th-large"></i> Projects
+                    </button>
+                    <button class="browser-btn" id="browserNewTab">
+                        <i class="fas fa-plus"></i> New Tab
+                    </button>
+                    <button class="browser-close" id="browserClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Browser Toolbar -->
+            <div class="browser-toolbar">
+                <button class="browser-nav-btn" id="browserBack" title="Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="browser-nav-btn" id="browserForward" title="Forward">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="browser-nav-btn" id="browserRefresh" title="Refresh">
+                    <i class="fas fa-redo"></i>
+                </button>
+                
+                <div class="browser-url-bar">
+                    <i class="fas fa-lock" id="urlLockIcon" style="color: #28ca42;"></i>
+                    <input type="text" class="browser-url-input" id="browserUrl" value="https://example.com" readonly>
+                    <button class="browser-nav-btn" id="browserGo">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Device Size Selector - Now shows only one at a time -->
+                <div class="device-size-selector">
+                    <button class="device-btn active" data-device="desktop" title="Desktop View">
+                        <i class="fas fa-desktop"></i>
+                        <div class="device-tooltip">Desktop (1200×800)</div>
+                    </button>
+                    <button class="device-btn" data-device="laptop" title="Laptop View">
+                        <i class="fas fa-laptop"></i>
+                        <div class="device-tooltip">Laptop (900×600)</div>
+                    </button>
+                    <button class="device-btn" data-device="tablet" title="Tablet View">
+                        <i class="fas fa-tablet-alt"></i>
+                        <div class="device-tooltip">Tablet (600×800)</div>
+                    </button>
+                    <button class="device-btn" data-device="mobile" title="Mobile View">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div class="device-tooltip">Mobile (320×600)</div>
+                    </button>
+                </div>
+                
+                <!-- Browser Tabs -->
+                <div class="browser-tabs" id="browserTabs">
+                    <!-- Tabs will be generated here -->
+                </div>
+                
+                <div class="add-tab" id="addTabBtn" title="New Tab">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            
+            <!-- Browser Body with Single Iframe -->
+            <div class="browser-body">
+                <!-- Single Browser Frame -->
+                <div class="browser-frame">
+                    <!-- Desktop Frame (Active by default) -->
+                    <div class="device-frame desktop active" id="deviceDesktop">
+                        <div class="device-screen">
+                            <div class="iframe-container">
+                                <iframe class="browser-iframe" id="browserIframe" src="about:blank"></iframe>
+                                <div class="browser-loader" id="browserLoader">
+                                    <div class="spinner"></div>
+                                </div>
+                                <div class="browser-dimensions" id="browserDimensions">1200×800</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Laptop Frame -->
+                    <div class="device-frame laptop" id="deviceLaptop">
+                        <div class="device-screen">
+                            <div class="iframe-container">
+                                <iframe class="browser-iframe" id="browserIframeLaptop" src="about:blank"></iframe>
+                                <div class="browser-dimensions">900×600</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tablet Frame -->
+                    <div class="device-frame tablet" id="deviceTablet">
+                        <div class="device-screen">
+                            <div class="iframe-container">
+                                <iframe class="browser-iframe" id="browserIframeTablet" src="about:blank"></iframe>
+                                <div class="browser-dimensions">600×800</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Frame -->
+                    <div class="device-frame mobile" id="deviceMobile">
+                        <div class="device-notch"></div>
+                        <div class="device-screen">
+                            <div class="iframe-container">
+                                <iframe class="browser-iframe" id="browserIframeMobile" src="about:blank"></iframe>
+                                <div class="browser-dimensions">320×600</div>
+                            </div>
+                        </div>
+                        <!-- Rotation button for mobile view -->
+                        <button class="rotate-device" id="rotateDevice" title="Rotate Device">
+                            <i class="fas fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Projects Gallery (Hidden by default) -->
+                <div class="demo-gallery" id="projectsGallery" style="display: none;">
+                    <!-- Project thumbnails will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language data (same as before, truncated for brevity)
+        const translations = {
+            en: {
+                "nav.home": "Home",
+                "nav.projects": "Projects",
+                "nav.about": "About",
+                "nav.contact": "Contact",
+                "mobile.language": "Language",
+                "hero.greeting": "Hello, I'm",
+                "hero.name": "Alex Morgan",
+                "hero.title": "Creative Developer & Designer",
+                "hero.description": "I craft digital experiences with elegant design and seamless functionality.",
+                "hero.viewProjects": "View Projects",
+                "hero.contactMe": "Contact Me",
+                "projects.title": "Featured Projects",
+                "projects.subtitle": "Explore my recent work.",
+                "projects.viewDetails": "View Details →",
+                "projects.loadMore": "Load More Projects",
+                "about.title": "About Me",
+                "about.description": "I'm a passionate developer and designer...",
+                "about.skills": "Skills & Technologies",
+                "about.contact": "Get in touch",
+                "contact.title": "Let's Work Together",
+                "contact.subtitle": "Have a project in mind?",
+                "contact.form.name": "Your Name",
+                "contact.form.namePlaceholder": "John Doe",
+                "contact.form.email": "Email Address",
+                "contact.form.emailPlaceholder": "hello@example.com",
+                "contact.form.message": "Message",
+                "contact.form.messagePlaceholder": "Tell me about your project...",
+                "contact.form.submit": "Send Message",
+                "footer.copyright": "© 2023 Alex Morgan. All rights reserved.",
+                "footer.tagline": "Crafted with passion and attention to detail.",
+                "modal.category": "Category",
+                "modal.status": "Status",
+                "modal.completed": "Completed",
+                "modal.inDevelopment": "In Development",
+                "modal.client": "Client",
+                "modal.timeline": "Timeline",
+                "modal.technologies": "Technologies",
+                "modal.keyFeatures": "Key Features",
+                "modal.technologyStack": "Technology Stack",
+                "modal.liveDemo": "Live Demo",
+                "modal.viewCode": "View Code",
+                "browser.projects": "Projects",
+                "browser.newTab": "New Tab",
+                "browser.loading": "Loading...",
+                "browser.error": "Failed to load project",
+                "browser.selectProject": "Select a project to view",
+                "browser.desktop": "Desktop",
+                "browser.laptop": "Laptop",
+                "browser.tablet": "Tablet",
+                "browser.mobile": "Mobile"
+            },
+            fr: {
+                "browser.projects": "Projets",
+                "browser.newTab": "Nouvel onglet",
+                "browser.loading": "Chargement...",
+                "browser.error": "Échec du chargement",
+                "browser.selectProject": "Sélectionnez un projet",
+                "browser.desktop": "Bureau",
+                "browser.laptop": "Portable",
+                "browser.tablet": "Tablette",
+                "browser.mobile": "Mobile"
+            },
+            de: {
+                "browser.projects": "Projekte",
+                "browser.newTab": "Neuer Tab",
+                "browser.loading": "Lädt...",
+                "browser.error": "Fehler beim Laden",
+                "browser.selectProject": "Projekt auswählen",
+                "browser.desktop": "Desktop",
+                "browser.laptop": "Laptop",
+                "browser.tablet": "Tablet",
+                "browser.mobile": "Mobil"
+            }
+        };
+
+        // Project data (simplified for example)
+        const projectData = {
+            1: {
+                titles: { en: "FinTech Mobile App", fr: "App FinTech", de: "FinTech App" },
+                categories: { en: "Mobile App", fr: "App Mobile", de: "Mobile App" },
+                demoUrl: "https://your-fintech-app.vercel.app",
+                devicePreference: "mobile"
+            },
+            2: {
+                titles: { en: "E-commerce Platform", fr: "Plateforme E-commerce", de: "E-Commerce Plattform" },
+                categories: { en: "Web Platform", fr: "Plateforme Web", de: "Web Plattform" },
+                demoUrl: "https://your-ecommerce.vercel.app",
+                devicePreference: "desktop"
+            },
+            3: {
+                titles: { en: "Dashboard", fr: "Tableau de bord", de: "Dashboard" },
+                categories: { en: "Web App", fr: "Application Web", de: "Web App" },
+                demoUrl: "https://your-dashboard.vercel.app",
+                devicePreference: "desktop"
+            }
+        };
+
+        // Current state
+        let currentLang = 'en';
+        let currentBrowserProject = null;
+        let browserHistory = [];
+        let currentHistoryIndex = -1;
+        let browserTabs = [];
+        let currentTabIndex = 0;
+        let currentDevice = 'desktop';
+        let isMobileRotated = false;
+
+        // Device dimensions
+        const deviceDimensions = {
+            desktop: { width: 1200, height: 800, label: "1200×800" },
+            laptop: { width: 900, height: 600, label: "900×600" },
+            tablet: { width: 600, height: 800, label: "600×800" },
+            mobile: { width: 320, height: 600, label: "320×600" }
+        };
+
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation classes
+            const fadeElements = document.querySelectorAll('.fade-in, .slide-up');
+            fadeElements.forEach(el => el.classList.add('opacity-0'));
+            
+            setTimeout(() => {
+                fadeElements.forEach(el => el.classList.remove('opacity-0'));
+            }, 100);
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                    closeMobileMenu();
+                });
+            });
+            
+            // Language switcher (simplified)
+            const langCurrent = document.querySelector('.lang-current');
+            const langDropdown = document.querySelector('.lang-dropdown');
+            const langOptions = document.querySelectorAll('.lang-option');
+            
+            if (langCurrent) {
+                langCurrent.addEventListener('click', () => langDropdown.classList.toggle('active'));
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.lang-switcher')) {
+                        langDropdown.classList.remove('active');
+                    }
+                });
+                langOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedLang = this.getAttribute('data-lang');
+                        changeLanguage(selectedLang);
+                        langOptions.forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                        const flagImg = langCurrent.querySelector('img');
+                        flagImg.src = this.querySelector('img').src;
+                        langCurrent.querySelector('.lang-current-text').textContent = 
+                            this.querySelector('span').textContent.substring(0, 2).toUpperCase();
+                        langDropdown.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Mobile menu (simplified)
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const closeMobileMenuButton = document.getElementById('closeMobileMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.add('active');
+                    mobileMenuOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            }
+            
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (closeMobileMenuButton) {
+                closeMobileMenuButton.addEventListener('click', closeMobileMenu);
+            }
+            
+            if (mobileMenuOverlay) {
+                mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+            }
+            
+            // Modal functionality
+            const modal = document.getElementById('projectModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.querySelector('.modal-close');
+            
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const projectId = this.getAttribute('data-project');
+                    showProjectDetails(projectId);
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeModal.addEventListener('click', function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Browser Demo Functionality - SINGLE VIEW
+            const browserDemo = document.getElementById('browserDemo');
+            const browserClose = document.getElementById('browserClose');
+            const browserProjects = document.getElementById('browserProjects');
+            const browserNewTab = document.getElementById('browserNewTab');
+            const browserBack = document.getElementById('browserBack');
+            const browserForward = document.getElementById('browserForward');
+            const browserRefresh = document.getElementById('browserRefresh');
+            const browserUrl = document.getElementById('browserUrl');
+            const browserGo = document.getElementById('browserGo');
+            const browserIframe = document.getElementById('browserIframe');
+            const browserLoader = document.getElementById('browserLoader');
+            const browserDimensions = document.getElementById('browserDimensions');
+            const projectsGallery = document.getElementById('projectsGallery');
+            const addTabBtn = document.getElementById('addTabBtn');
+            const browserTabsContainer = document.getElementById('browserTabs');
+            const deviceButtons = document.querySelectorAll('.device-btn');
+            const rotateDeviceBtn = document.getElementById('rotateDevice');
+            
+            // Open browser demo
+            function openBrowserDemo(projectId = null, url = null, title = null) {
+                modal.classList.remove('active');
+                initializeBrowser();
+                browserDemo.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                if (projectId && projectData[projectId]) {
+                    const project = projectData[projectId];
+                    currentBrowserProject = projectId;
+                    loadProjectInBrowser(project.demoUrl, project.titles[currentLang]);
+                    if (project.devicePreference) {
+                        switchDevice(project.devicePreference);
+                    }
+                } else if (url) {
+                    loadProjectInBrowser(url, title || 'External Project');
+                } else {
+                    showProjectsGallery();
+                }
+            }
+            
+            // Initialize browser
+            function initializeBrowser() {
+                browserHistory = [];
+                currentHistoryIndex = -1;
+                browserTabs = [{
+                    id: 'tab-1',
+                    title: 'New Tab',
+                    url: 'about:blank',
+                    active: true
+                }];
+                currentTabIndex = 0;
+                updateTabs();
+                updateBrowserControls();
+                switchDevice('desktop');
+            }
+            
+            // Update browser controls
+            function updateBrowserControls() {
+                browserBack.disabled = currentHistoryIndex <= 0;
+                browserForward.disabled = currentHistoryIndex >= browserHistory.length - 1;
+            }
+            
+            // Update tabs display
+            function updateTabs() {
+                browserTabsContainer.innerHTML = '';
+                browserTabs.forEach((tab, index) => {
+                    const tabElement = document.createElement('div');
+                    tabElement.className = `browser-tab ${tab.active ? 'active' : ''}`;
+                    tabElement.innerHTML = `
+                        <i class="fas fa-${getTabIcon(tab.url)}"></i>
+                        <span>${tab.title}</span>
+                        <div class="tab-close" data-tab-id="${tab.id}">×</div>
+                    `;
+                    
+                    tabElement.addEventListener('click', (e) => {
+                        if (!e.target.classList.contains('tab-close')) {
+                            switchTab(tab.id);
+                        }
+                    });
+                    
+                    const closeBtn = tabElement.querySelector('.tab-close');
+                    closeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        closeTab(tab.id);
+                    });
+                    
+                    browserTabsContainer.appendChild(tabElement);
+                });
+                
+                const activeTab = browserTabs.find(tab => tab.active);
+                if (activeTab) {
+                    browserUrl.value = activeTab.url;
+                }
+            }
+            
+            function getTabIcon(url) {
+                if (url === 'about:blank') return 'plus';
+                if (url.includes('github')) return 'code-branch';
+                if (url.includes('vercel') || url.includes('netlify')) return 'cloud';
+                return 'globe';
+            }
+            
+            function switchTab(tabId) {
+                browserTabs.forEach((tab, index) => {
+                    tab.active = tab.id === tabId;
+                    if (tab.active) {
+                        currentTabIndex = index;
+                        loadUrlInIframe(tab.url, tab.title);
+                    }
+                });
+                updateTabs();
+            }
+            
+            function closeTab(tabId) {
+                if (browserTabs.length <= 1) return;
+                const tabIndex = browserTabs.findIndex(tab => tab.id === tabId);
+                browserTabs.splice(tabIndex, 1);
+                const wasActive = browserTabs[tabIndex] && browserTabs[tabIndex].active;
+                if (wasActive) {
+                    const newActiveIndex = Math.max(0, tabIndex - 1);
+                    browserTabs[newActiveIndex].active = true;
+                    currentTabIndex = newActiveIndex;
+                    loadUrlInIframe(browserTabs[newActiveIndex].url, browserTabs[newActiveIndex].title);
+                }
+                updateTabs();
+            }
+            
+            function addNewTab(url = 'about:blank', title = 'New Tab') {
+                const tabId = 'tab-' + Date.now();
+                browserTabs.forEach(tab => tab.active = false);
+                browserTabs.push({
+                    id: tabId,
+                    title: title,
+                    url: url,
+                    active: true
+                });
+                currentTabIndex = browserTabs.length - 1;
+                updateTabs();
+                if (url !== 'about:blank') {
+                    loadUrlInIframe(url, title);
+                } else {
+                    showProjectsGallery();
+                }
+            }
+            
+            // Load project in browser
+            function loadProjectInBrowser(url, title) {
+                browserHistory.push({ url, title });
+                currentHistoryIndex = browserHistory.length - 1;
+                updateBrowserControls();
+                
+                const activeTab = browserTabs.find(tab => tab.active);
+                if (activeTab) {
+                    activeTab.url = url;
+                    activeTab.title = title;
+                    updateTabs();
+                }
+                
+                loadUrlInIframe(url, title);
+            }
+            
+            // Load URL in iframe - SINGLE IFRAME VERSION
+            function loadUrlInIframe(url, title) {
+                browserLoader.style.display = 'block';
+                document.getElementById('browserProjectTitle').textContent = title;
+                browserUrl.value = url;
+                
+                // Get the active iframe for current device
+                let iframeId;
+                switch(currentDevice) {
+                    case 'desktop': iframeId = 'browserIframe'; break;
+                    case 'laptop': iframeId = 'browserIframeLaptop'; break;
+                    case 'tablet': iframeId = 'browserIframeTablet'; break;
+                    case 'mobile': iframeId = 'browserIframeMobile'; break;
+                    default: iframeId = 'browserIframe';
+                }
+                
+                const iframe = document.getElementById(iframeId);
+                iframe.src = url;
+                
+                iframe.onload = function() {
+                    browserLoader.style.display = 'none';
+                    const dimensions = deviceDimensions[currentDevice];
+                    // Update all dimension displays
+                    document.querySelectorAll('.browser-dimensions').forEach(el => {
+                        el.textContent = dimensions.label;
+                    });
+                };
+                
+                iframe.onerror = function() {
+                    browserLoader.style.display = 'none';
+                    iframe.contentDocument.body.innerHTML = `
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; color: #666; font-family: 'Inter', sans-serif;">
+                            <div style="text-align: center; padding: 40px;">
+                                <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ff5f57; margin-bottom: 20px;"></i>
+                                <h2 style="margin-bottom: 10px;">${translations[currentLang]['browser.error']}</h2>
+                                <p>Could not load: ${url}</p>
+                                <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+                                    Make sure the URL is correct and the project is deployed.
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                };
+                
+                projectsGallery.style.display = 'none';
+            }
+            
+            // Switch device view - SINGLE VIEW
+            function switchDevice(device) {
+                currentDevice = device;
+                
+                // Update device buttons
+                deviceButtons.forEach(btn => {
+                    if (btn.getAttribute('data-device') === device) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                // Hide all device frames
+                document.querySelectorAll('.device-frame').forEach(frame => {
+                    frame.classList.remove('active');
+                });
+                
+                // Show selected device frame
+                const frameId = 'device' + device.charAt(0).toUpperCase() + device.slice(1);
+                document.getElementById(frameId).classList.add('active');
+                
+                // Update dimensions
+                const dimensions = deviceDimensions[device];
+                document.querySelectorAll('.browser-dimensions').forEach(el => {
+                    el.textContent = dimensions.label;
+                });
+                
+                // Reset rotation for mobile
+                if (device === 'mobile') {
+                    isMobileRotated = false;
+                    document.getElementById('deviceMobile').style.transform = 'none';
+                }
+                
+                // Reload current URL in new device view
+                const activeTab = browserTabs.find(tab => tab.active);
+                if (activeTab && activeTab.url !== 'about:blank') {
+                    loadUrlInIframe(activeTab.url, activeTab.title);
+                }
+            }
+            
+            // Rotate mobile device
+            function rotateMobileDevice() {
+                const mobileFrame = document.getElementById('deviceMobile');
+                isMobileRotated = !isMobileRotated;
+                
+                if (isMobileRotated) {
+                    mobileFrame.style.width = '600px';
+                    mobileFrame.style.height = '320px';
+                    mobileFrame.style.transform = 'rotate(90deg)';
+                    document.querySelector('#deviceMobile .browser-dimensions').textContent = '600×320';
+                } else {
+                    mobileFrame.style.width = '320px';
+                    mobileFrame.style.height = '600px';
+                    mobileFrame.style.transform = 'none';
+                    document.querySelector('#deviceMobile .browser-dimensions').textContent = '320×600';
+                }
+            }
+            
+            // Show projects gallery
+            function showProjectsGallery() {
+                projectsGallery.style.display = 'grid';
+                projectsGallery.innerHTML = '';
+                
+                Object.keys(projectData).forEach(projectId => {
+                    const project = projectData[projectId];
+                    const div = document.createElement('div');
+                    div.className = 'demo-project';
+                    div.innerHTML = `
+                        <div class="demo-project-thumb">
+                            <i class="fas fa-${project.devicePreference === 'mobile' ? 'mobile-alt' : 'desktop'}"></i>
+                        </div>
+                        <div class="demo-project-info">
+                            <div class="demo-project-title">${project.titles[currentLang]}</div>
+                            <div class="demo-project-url">${project.demoUrl}</div>
+                        </div>
+                    `;
+                    div.addEventListener('click', () => {
+                        loadProjectInBrowser(project.demoUrl, project.titles[currentLang]);
+                        if (project.devicePreference) {
+                            switchDevice(project.devicePreference);
+                        }
+                    });
+                    projectsGallery.appendChild(div);
+                });
+            }
+            
+            // Browser event listeners
+            browserClose.addEventListener('click', () => {
+                browserDemo.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            browserProjects.addEventListener('click', showProjectsGallery);
+            browserNewTab.addEventListener('click', () => {
+                addNewTab();
+                showProjectsGallery();
+            });
+            addTabBtn.addEventListener('click', () => {
+                addNewTab();
+                showProjectsGallery();
+            });
+            
+            browserBack.addEventListener('click', () => {
+                if (currentHistoryIndex > 0) {
+                    currentHistoryIndex--;
+                    const historyItem = browserHistory[currentHistoryIndex];
+                    loadProjectInBrowser(historyItem.url, historyItem.title);
+                }
+                updateBrowserControls();
+            });
+            
+            browserForward.addEventListener('click', () => {
+                if (currentHistoryIndex < browserHistory.length - 1) {
+                    currentHistoryIndex++;
+                    const historyItem = browserHistory[currentHistoryIndex];
+                    loadProjectInBrowser(historyItem.url, historyItem.title);
+                }
+                updateBrowserControls();
+            });
+            
+            browserRefresh.addEventListener('click', () => {
+                const activeTab = browserTabs.find(tab => tab.active);
+                if (activeTab && activeTab.url !== 'about:blank') {
+                    loadUrlInIframe(activeTab.url, activeTab.title);
+                }
+            });
+            
+            browserGo.addEventListener('click', () => {
+                const url = browserUrl.value.trim();
+                if (url && url !== 'about:blank') {
+                    loadProjectInBrowser(url, 'Custom URL');
+                }
+            });
+            
+            browserUrl.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') browserGo.click();
+            });
+            
+            // Device switching
+            deviceButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const device = button.getAttribute('data-device');
+                    switchDevice(device);
+                });
+            });
+            
+            // Rotate device button
+            if (rotateDeviceBtn) {
+                rotateDeviceBtn.addEventListener('click', rotateMobileDevice);
+            }
+            
+            // Close browser when clicking outside
+            browserDemo.addEventListener('click', (e) => {
+                if (e.target === browserDemo) {
+                    browserDemo.classList.remove('active');
+                    document.body.style.overflow

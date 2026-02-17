@@ -1,0 +1,3195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Interactive Browser</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow:
+          0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+
+      .slide-up {
+        animation: slideUp 0.8s ease-out forwards;
+      }
+
+      .typewriter {
+        overflow: hidden;
+        border-right: 0.15em solid #667eea;
+        white-space: nowrap;
+        animation:
+          typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #667eea;
+        }
+      }
+
+      .project-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .project-card:hover .project-info {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .stagger-delay-1 {
+        animation-delay: 0.1s;
+      }
+      .stagger-delay-2 {
+        animation-delay: 0.2s;
+      }
+      .stagger-delay-3 {
+        animation-delay: 0.3s;
+      }
+      .stagger-delay-4 {
+        animation-delay: 0.4s;
+      }
+      .stagger-delay-5 {
+        animation-delay: 0.5s;
+      }
+
+      .opacity-0 {
+        opacity: 0;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 20px;
+        max-width: 800px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: modalSlideUp 0.5s ease-out;
+      }
+
+      @keyframes modalSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #f1f1f1;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        z-index: 10;
+      }
+
+      .modal-close:hover {
+        background: #e5e5e5;
+        transform: rotate(90deg);
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: #e5e5e5;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 3px;
+        transition: width 1.5s ease-out;
+      }
+
+      /* Language Switcher */
+      .lang-switcher {
+        position: relative;
+      }
+
+      .lang-dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        min-width: 120px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        z-index: 100;
+      }
+
+      .lang-dropdown.active {
+        display: block;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .lang-option {
+        padding: 10px 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: all 0.2s;
+      }
+
+      .lang-option:hover {
+        background: #f7f7f7;
+      }
+
+      .lang-option.active {
+        background: #f0f0f0;
+        font-weight: 600;
+      }
+
+      .lang-flag {
+        width: 24px;
+        height: 16px;
+        margin-right: 10px;
+        border-radius: 2px;
+        object-fit: cover;
+      }
+
+      .lang-current {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .lang-current:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .lang-current-text {
+        margin-left: 8px;
+        font-weight: 500;
+      }
+
+      /* Mobile Menu - FIXED */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        z-index: 1000;
+        padding: 80px 30px 30px;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+      }
+
+      .mobile-menu.active {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+      }
+
+      .mobile-menu-overlay.active {
+        display: block;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .mobile-nav a {
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 18px;
+        transition: all 0.3s;
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .mobile-nav a:hover {
+        background: #f7f7f7;
+        color: #667eea;
+      }
+
+      .mobile-lang-switcher {
+        margin-top: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 20px;
+      }
+
+      .mobile-lang-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mobile-lang-option {
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s;
+        color: #333;
+      }
+
+      .mobile-lang-option:hover {
+        background: #f7f7f7;
+      }
+
+      .mobile-lang-option.active {
+        background: #667eea;
+        color: white;
+      }
+
+      /* Fix for close button */
+      #closeMobileMenu {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #666;
+        font-size: 24px;
+        transition: color 0.3s;
+      }
+
+      #closeMobileMenu:hover {
+        color: #667eea;
+      }
+
+      /* Full Browser Demo Styles */
+      .browser-demo {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        z-index: 1100;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .browser-demo.active {
+        display: block;
+      }
+
+      .browser-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .browser-header {
+        background: #2d2d2d;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #444;
+      }
+
+      .browser-title {
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .browser-controls {
+        display: flex;
+        gap: 15px;
+      }
+
+      .browser-btn {
+        background: #444;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .browser-btn:hover {
+        background: #555;
+        transform: translateY(-2px);
+      }
+
+      .browser-btn.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .browser-btn.primary:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+      }
+
+      .browser-close {
+        background: #444;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: white;
+        border: none;
+      }
+
+      .browser-close:hover {
+        background: #ff5f57;
+        transform: rotate(90deg);
+      }
+
+      .browser-toolbar {
+        background: #3d3d3d;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid #444;
+      }
+
+      .browser-url-bar {
+        flex: 1;
+        background: #2d2d2d;
+        border: 1px solid #555;
+        border-radius: 20px;
+        padding: 10px 20px;
+        color: white;
+        font-family: monospace;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .browser-url-input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: white;
+        font-family: monospace;
+        font-size: 0.9rem;
+        outline: none;
+      }
+
+      .browser-nav-btn {
+        background: #444;
+        color: white;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .browser-nav-btn:hover {
+        background: #555;
+      }
+
+      .browser-nav-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .browser-nav-btn:disabled:hover {
+        background: #444;
+      }
+
+      .device-size-selector {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: 20px;
+      }
+
+      .device-btn {
+        background: #444;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        font-size: 0.9rem;
+      }
+
+      .device-btn:hover {
+        background: #555;
+      }
+
+      .device-btn.active {
+        background: #667eea;
+      }
+
+      .browser-body {
+        flex: 1;
+        display: flex;
+        background: #1a1a1a;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .browser-frame {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+
+      /* Device Frame Styles */
+      .device-frame {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .device-frame.desktop {
+        width: 100%;
+        height: 100%;
+        max-width: 1200px;
+        border-radius: 8px;
+      }
+
+      .device-frame.laptop {
+        width: 900px;
+        height: 600px;
+      }
+
+      .device-frame.tablet {
+        width: 600px;
+        height: 800px;
+      }
+
+      .device-frame.mobile {
+        width: 320px;
+        height: 600px;
+        border-radius: 20px;
+        padding: 10px;
+        background: #222;
+      }
+
+      .device-frame.mobile .device-screen {
+        border-radius: 10px;
+      }
+
+      .device-screen {
+        width: 100%;
+        height: 100%;
+        background: white;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .device-notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 25px;
+        background: #222;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+        z-index: 10;
+      }
+
+      .iframe-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .browser-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: white;
+      }
+
+      .browser-loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 20;
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(102, 126, 234, 0.3);
+        border-top: 5px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .browser-error {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: #888;
+        padding: 20px;
+        background: #2d2d2d;
+        border-radius: 10px;
+        max-width: 400px;
+      }
+
+      .browser-error i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: #ff5f57;
+      }
+
+      .browser-dimensions {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-family: monospace;
+      }
+
+      /* Browser Tabs */
+      .browser-tabs {
+        display: flex;
+        gap: 5px;
+        margin-left: 20px;
+        overflow-x: auto;
+        max-width: 300px;
+      }
+
+      .browser-tab {
+        background: #444;
+        color: #aaa;
+        padding: 8px 15px;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        transition: all 0.3s;
+      }
+
+      .browser-tab:hover {
+        background: #555;
+      }
+
+      .browser-tab.active {
+        background: #2d2d2d;
+        color: white;
+      }
+
+      .tab-close {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #666;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        transition: all 0.3s;
+      }
+
+      .tab-close:hover {
+        background: #ff5f57;
+      }
+
+      .add-tab {
+        background: #444;
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .add-tab:hover {
+        background: #555;
+        transform: rotate(90deg);
+      }
+
+      /* Demo Projects Gallery */
+      .demo-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .demo-project {
+        background: #2d2d2d;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .demo-project:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .demo-project-thumb {
+        height: 120px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+      }
+
+      .demo-project-info {
+        padding: 10px;
+      }
+
+      .demo-project-title {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+      }
+
+      .demo-project-url {
+        color: #888;
+        font-size: 0.8rem;
+        font-family: monospace;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .device-size-selector {
+          display: none;
+        }
+
+        .browser-frame {
+          padding: 10px;
+        }
+
+        .device-frame.desktop,
+        .device-frame.laptop,
+        .device-frame.tablet,
+        .device-frame.mobile {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm py-4 shadow-sm">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <a href="#" class="text-2xl font-bold text-gray-800"
+          >Portfolio<span class="text-purple-600">.</span></a
+        >
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex space-x-8 items-center">
+          <a
+            href="#home"
+            class="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+            data-key="nav.home"
+            >Home</a
+          >
+          <a
+            href="#projects"
+            class="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+            data-key="nav.projects"
+            >Projects</a
+          >
+          <a
+            href="#about"
+            class="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+            data-key="nav.about"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="text-gray-700 hover:text-purple-600 font-medium transition-colors"
+            data-key="nav.contact"
+            >Contact</a
+          >
+
+          <!-- Desktop Language Switcher -->
+          <div class="lang-switcher">
+            <div class="lang-current">
+              <img
+                src="https://flagcdn.com/w20/gb.png"
+                class="lang-flag"
+                alt="English"
+              />
+              <span class="lang-current-text">EN</span>
+              <i class="fas fa-chevron-down ml-2 text-sm"></i>
+            </div>
+            <div class="lang-dropdown">
+              <div class="lang-option active" data-lang="en">
+                <img
+                  src="https://flagcdn.com/w20/gb.png"
+                  class="lang-flag"
+                  alt="English"
+                />
+                <span>English</span>
+              </div>
+              <div class="lang-option" data-lang="fr">
+                <img
+                  src="https://flagcdn.com/w20/fr.png"
+                  class="lang-flag"
+                  alt="Français"
+                />
+                <span>Français</span>
+              </div>
+              <div class="lang-option" data-lang="de">
+                <img
+                  src="https://flagcdn.com/w20/de.png"
+                  class="lang-flag"
+                  alt="Deutsch"
+                />
+                <span>Deutsch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuButton"
+          class="md:hidden text-gray-700 hover:text-purple-600 transition-colors"
+        >
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <button
+        id="closeMobileMenu"
+        class="absolute top-6 right-6 text-gray-600 hover:text-purple-600"
+      >
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+
+      <div class="mobile-nav">
+        <a
+          href="#home"
+          class="text-gray-800 hover:text-purple-600"
+          data-key="nav.home"
+          >Home</a
+        >
+        <a
+          href="#projects"
+          class="text-gray-800 hover:text-purple-600"
+          data-key="nav.projects"
+          >Projects</a
+        >
+        <a
+          href="#about"
+          class="text-gray-800 hover:text-purple-600"
+          data-key="nav.about"
+          >About</a
+        >
+        <a
+          href="#contact"
+          class="text-gray-800 hover:text-purple-600"
+          data-key="nav.contact"
+          >Contact</a
+        >
+      </div>
+
+      <div class="mobile-lang-switcher">
+        <h3
+          class="text-lg font-semibold text-gray-800 mb-4"
+          data-key="mobile.language"
+        >
+          Language
+        </h3>
+        <div class="mobile-lang-options">
+          <div class="mobile-lang-option active" data-lang="en">
+            <img
+              src="https://flagcdn.com/w20/gb.png"
+              class="lang-flag"
+              alt="English"
+            />
+            <span>English</span>
+          </div>
+          <div class="mobile-lang-option" data-lang="fr">
+            <img
+              src="https://flagcdn.com/w20/fr.png"
+              class="lang-flag"
+              alt="Français"
+            />
+            <span>Français</span>
+          </div>
+          <div class="mobile-lang-option" data-lang="de">
+            <img
+              src="https://flagcdn.com/w20/de.png"
+              class="lang-flag"
+              alt="Deutsch"
+            />
+            <span>Deutsch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 gradient-bg text-white">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center justify-between">
+          <div class="lg:w-1/2 mb-12 lg:mb-0 fade-in">
+            <div class="mb-4">
+              <span
+                class="bg-white/20 text-sm px-4 py-2 rounded-full"
+                data-key="hero.greeting"
+                >Hello, I'm</span
+              >
+            </div>
+            <h1
+              class="text-4xl md:text-6xl font-bold mb-4"
+              data-key="hero.name"
+            >
+              Alex Morgan
+            </h1>
+            <div
+              class="typewriter text-2xl md:text-3xl mb-6 text-purple-200"
+              data-key="hero.title"
+            >
+              Creative Developer & Designer
+            </div>
+            <p
+              class="text-lg mb-8 text-gray-200 max-w-lg"
+              data-key="hero.description"
+            >
+              I craft digital experiences with elegant design and seamless
+              functionality. My portfolio showcases a collection of projects
+              that blend creativity with technology.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#projects"
+                class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-shadow"
+                data-key="hero.viewProjects"
+                >View Projects</a
+              >
+              <a
+                href="#contact"
+                class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition-colors"
+                data-key="hero.contactMe"
+                >Contact Me</a
+              >
+            </div>
+          </div>
+          <div class="lg:w-1/2 flex justify-center">
+            <div class="relative w-80 h-80">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full floating"
+              ></div>
+              <div
+                class="absolute inset-4 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full floating"
+                style="animation-delay: 0.5s"
+              ></div>
+              <div
+                class="absolute inset-8 bg-white rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-code text-6xl text-purple-600"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 slide-up">
+          <h2
+            class="text-4xl font-bold text-gray-800 mb-4"
+            data-key="projects.title"
+          >
+            Featured Projects
+          </h2>
+          <p
+            class="text-gray-600 max-w-2xl mx-auto"
+            data-key="projects.subtitle"
+          >
+            Explore my recent work that combines innovative design with
+            cutting-edge technology.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div
+            class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-1"
+          >
+            <div class="relative h-56 overflow-hidden">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center"
+              >
+                <i class="fas fa-mobile-alt text-white text-6xl"></i>
+              </div>
+              <div
+                class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500"
+              >
+                <div>
+                  <h3
+                    class="text-white text-xl font-bold"
+                    data-key="projects.1.techTitle"
+                  >
+                    Mobile App UI
+                  </h3>
+                  <p class="text-gray-300 mt-2">React Native, Figma</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3
+                class="text-xl font-bold text-gray-800 mb-2"
+                data-key="projects.1.title"
+              >
+                FinTech Mobile App
+              </h3>
+              <p class="text-gray-600 mb-4" data-key="projects.1.description">
+                A financial management app with intuitive UI and seamless user
+                experience for budgeting and investment tracking.
+              </p>
+              <a
+                href="#"
+                class="view-details text-purple-600 font-medium hover:text-purple-800"
+                data-project="1"
+                data-key="projects.viewDetails"
+                >View Details →</a
+              >
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-2"
+          >
+            <div class="relative h-56 overflow-hidden">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-green-500 to-teal-600 flex items-center justify-center"
+              >
+                <i class="fas fa-shopping-cart text-white text-6xl"></i>
+              </div>
+              <div
+                class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500"
+              >
+                <div>
+                  <h3
+                    class="text-white text-xl font-bold"
+                    data-key="projects.2.techTitle"
+                  >
+                    E-commerce Platform
+                  </h3>
+                  <p class="text-gray-300 mt-2">Vue.js, Node.js, MongoDB</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3
+                class="text-xl font-bold text-gray-800 mb-2"
+                data-key="projects.2.title"
+              >
+                Artisan Marketplace
+              </h3>
+              <p class="text-gray-600 mb-4" data-key="projects.2.description">
+                A full-featured e-commerce platform connecting artisans with
+                customers worldwide, featuring custom storefronts.
+              </p>
+              <a
+                href="#"
+                class="view-details text-purple-600 font-medium hover:text-purple-800"
+                data-project="2"
+                data-key="projects.viewDetails"
+                >View Details →</a
+              >
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up stagger-delay-3"
+          >
+            <div class="relative h-56 overflow-hidden">
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-600 flex items-center justify-center"
+              >
+                <i class="fas fa-chart-line text-white text-6xl"></i>
+              </div>
+              <div
+                class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500"
+              >
+                <div>
+                  <h3
+                    class="text-white text-xl font-bold"
+                    data-key="projects.3.techTitle"
+                  >
+                    Data Visualization
+                  </h3>
+                  <p class="text-gray-300 mt-2">D3.js, Python, Flask</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3
+                class="text-xl font-bold text-gray-800 mb-2"
+                data-key="projects.3.title"
+              >
+                Climate Data Dashboard
+              </h3>
+              <p class="text-gray-600 mb-4" data-key="projects.3.description">
+                Interactive dashboard visualizing global climate data with
+                real-time updates and predictive analytics.
+              </p>
+              <a
+                href="#"
+                class="view-details text-purple-600 font-medium hover:text-purple-800"
+                data-project="3"
+                data-key="projects.viewDetails"
+                >View Details →</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- More Projects Button -->
+        <div class="text-center mt-12 slide-up stagger-delay-4">
+          <button
+            id="loadMore"
+            class="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all transform hover:-translate-y-1"
+            data-key="projects.loadMore"
+          >
+            Load More Projects
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row items-center">
+          <div class="lg:w-1/2 mb-12 lg:mb-0">
+            <div class="relative">
+              <div
+                class="w-72 h-72 mx-auto bg-gradient-to-r from-blue-400 to-purple-500 rounded-full overflow-hidden"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full"
+                ></div>
+                <div
+                  class="absolute inset-8 bg-white rounded-full flex items-center justify-center"
+                >
+                  <i class="fas fa-user-tie text-6xl text-purple-600"></i>
+                </div>
+              </div>
+              <div
+                class="absolute -bottom-4 -right-4 w-48 h-48 bg-gradient-to-r from-pink-400 to-orange-400 rounded-full -z-10 floating"
+              ></div>
+            </div>
+          </div>
+          <div class="lg:w-1/2 lg:pl-12 slide-up">
+            <h2
+              class="text-4xl font-bold text-gray-800 mb-6"
+              data-key="about.title"
+            >
+              About Me
+            </h2>
+            <p class="text-gray-600 mb-6" data-key="about.description">
+              I'm a passionate developer and designer with over 5 years of
+              experience creating digital products that are both beautiful and
+              functional. My approach combines user-centered design with robust
+              technical implementation.
+            </p>
+            <div class="mb-8">
+              <h3
+                class="text-xl font-semibold text-gray-800 mb-4"
+                data-key="about.skills"
+              >
+                Skills & Technologies
+              </h3>
+              <div class="flex flex-wrap gap-3">
+                <span
+                  class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full"
+                  >UI/UX Design</span
+                >
+                <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full"
+                  >React</span
+                >
+                <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full"
+                  >Vue.js</span
+                >
+                <span
+                  class="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-full"
+                  >JavaScript</span
+                >
+                <span class="bg-pink-100 text-pink-800 px-4 py-2 rounded-full"
+                  >Tailwind CSS</span
+                >
+                <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full"
+                  >Node.js</span
+                >
+              </div>
+            </div>
+            <a
+              href="#contact"
+              class="inline-flex items-center text-purple-600 font-semibold hover:text-purple-800"
+              data-key="about.contact"
+            >
+              Get in touch <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg text-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16 slide-up">
+          <h2 class="text-4xl font-bold mb-4" data-key="contact.title">
+            Let's Work Together
+          </h2>
+          <p
+            class="text-xl text-purple-200 max-w-2xl mx-auto"
+            data-key="contact.subtitle"
+          >
+            Have a project in mind? I'd love to hear about it. Send me a message
+            and let's create something amazing.
+          </p>
+        </div>
+
+        <div
+          class="max-w-2xl mx-auto bg-white/10 backdrop-blur-sm rounded-2xl p-8 shadow-xl slide-up stagger-delay-1"
+        >
+          <form id="contactForm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label
+                  class="block text-white mb-2"
+                  data-key="contact.form.name"
+                  >Your Name</label
+                >
+                <input
+                  type="text"
+                  class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent"
+                  placeholder="John Doe"
+                  data-key="contact.form.namePlaceholder"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-white mb-2"
+                  data-key="contact.form.email"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent"
+                  placeholder="hello@example.com"
+                  data-key="contact.form.emailPlaceholder"
+                />
+              </div>
+            </div>
+            <div class="mb-6">
+              <label
+                class="block text-white mb-2"
+                data-key="contact.form.message"
+                >Message</label
+              >
+              <textarea
+                class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-gray-300 border border-white/30 focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent h-40"
+                placeholder="Tell me about your project..."
+                data-key="contact.form.messagePlaceholder"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-white text-purple-700 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+              data-key="contact.form.submit"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <div class="flex justify-center space-x-8 mt-12">
+          <a href="#" class="text-white hover:text-purple-300 text-2xl">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="text-white hover:text-purple-300 text-2xl">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#" class="text-white hover:text-purple-300 text-2xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="text-white hover:text-purple-300 text-2xl">
+            <i class="fab fa-dribbble"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+      <div class="container mx-auto px-6 text-center">
+        <p class="text-gray-400" data-key="footer.copyright">
+          © 2023 Alex Morgan. All rights reserved.
+        </p>
+        <p class="text-gray-500 mt-2" data-key="footer.tagline">
+          Crafted with passion and attention to detail.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-close">
+          <i class="fas fa-times text-xl text-gray-700"></i>
+        </div>
+
+        <div id="modalContent">
+          <!-- Content will be injected here by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Browser Demo Modal -->
+    <div id="browserDemo" class="browser-demo">
+      <div class="browser-container">
+        <!-- Browser Header -->
+        <div class="browser-header">
+          <div class="browser-title">
+            <i class="fas fa-globe"></i>
+            <span id="browserProjectTitle">Project Browser</span>
+          </div>
+          <div class="browser-controls">
+            <button class="browser-btn" id="browserProjects">
+              <i class="fas fa-th-large"></i> Projects
+            </button>
+            <button class="browser-btn" id="browserNewTab">
+              <i class="fas fa-plus"></i> New Tab
+            </button>
+            <button class="browser-close" id="browserClose">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Browser Toolbar -->
+        <div class="browser-toolbar">
+          <button class="browser-nav-btn" id="browserBack" title="Back">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <button class="browser-nav-btn" id="browserForward" title="Forward">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button class="browser-nav-btn" id="browserRefresh" title="Refresh">
+            <i class="fas fa-redo"></i>
+          </button>
+
+          <div class="browser-url-bar">
+            <i class="fas fa-lock" id="urlLockIcon" style="color: #28ca42"></i>
+            <input
+              type="text"
+              class="browser-url-input"
+              id="browserUrl"
+              value="https://example.com"
+              readonly
+            />
+            <button class="browser-nav-btn" id="browserGo">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Device Size Selector -->
+          <div class="device-size-selector">
+            <button
+              class="device-btn active"
+              data-device="desktop"
+              title="Desktop"
+            >
+              <i class="fas fa-desktop"></i> Desktop
+            </button>
+            <button class="device-btn" data-device="laptop" title="Laptop">
+              <i class="fas fa-laptop"></i> Laptop
+            </button>
+            <button class="device-btn" data-device="tablet" title="Tablet">
+              <i class="fas fa-tablet-alt"></i> Tablet
+            </button>
+            <button class="device-btn" data-device="mobile" title="Mobile">
+              <i class="fas fa-mobile-alt"></i> Mobile
+            </button>
+          </div>
+
+          <!-- Browser Tabs -->
+          <div class="browser-tabs" id="browserTabs">
+            <!-- Tabs will be generated here -->
+          </div>
+
+          <div class="add-tab" id="addTabBtn" title="New Tab">
+            <i class="fas fa-plus"></i>
+          </div>
+        </div>
+
+        <!-- Browser Body with Iframe -->
+        <div class="browser-body">
+          <div class="browser-frame">
+            <!-- Desktop Frame -->
+            <div class="device-frame desktop active" id="deviceDesktop">
+              <div class="device-screen">
+                <div class="iframe-container">
+                  <iframe
+                    class="browser-iframe"
+                    id="browserIframe"
+                    src="about:blank"
+                  ></iframe>
+                  <div class="browser-loader" id="browserLoader">
+                    <div class="spinner"></div>
+                  </div>
+                  <div class="browser-dimensions" id="browserDimensions">
+                    1200×800
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Laptop Frame -->
+            <div class="device-frame laptop" id="deviceLaptop">
+              <div class="device-screen">
+                <div class="iframe-container">
+                  <iframe
+                    class="browser-iframe"
+                    id="browserIframeLaptop"
+                    src="about:blank"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tablet Frame -->
+            <div class="device-frame tablet" id="deviceTablet">
+              <div class="device-screen">
+                <div class="iframe-container">
+                  <iframe
+                    class="browser-iframe"
+                    id="browserIframeTablet"
+                    src="about:blank"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Frame -->
+            <div class="device-frame mobile" id="deviceMobile">
+              <div class="device-notch"></div>
+              <div class="device-screen">
+                <div class="iframe-container">
+                  <iframe
+                    class="browser-iframe"
+                    id="browserIframeMobile"
+                    src="about:blank"
+                  ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects Gallery (Hidden by default) -->
+          <div class="demo-gallery" id="projectsGallery" style="display: none">
+            <!-- Project thumbnails will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Language data
+      const translations = {
+        en: {
+          // Navigation
+          "nav.home": "Home",
+          "nav.projects": "Projects",
+          "nav.about": "About",
+          "nav.contact": "Contact",
+
+          // Mobile Menu
+          "mobile.language": "Language",
+
+          // Hero Section
+          "hero.greeting": "Hello, I'm",
+          "hero.name": "Alex Morgan",
+          "hero.title": "Creative Developer & Designer",
+          "hero.description":
+            "I craft digital experiences with elegant design and seamless functionality. My portfolio showcases a collection of projects that blend creativity with technology.",
+          "hero.viewProjects": "View Projects",
+          "hero.contactMe": "Contact Me",
+
+          // Projects Section
+          "projects.title": "Featured Projects",
+          "projects.subtitle":
+            "Explore my recent work that combines innovative design with cutting-edge technology.",
+          "projects.viewDetails": "View Details →",
+          "projects.loadMore": "Load More Projects",
+
+          // Project 1
+          "projects.1.title": "FinTech Mobile App",
+          "projects.1.description":
+            "A financial management app with intuitive UI and seamless user experience for budgeting and investment tracking.",
+          "projects.1.techTitle": "Mobile App UI",
+
+          // Project 2
+          "projects.2.title": "Artisan Marketplace",
+          "projects.2.description":
+            "A full-featured e-commerce platform connecting artisans with customers worldwide, featuring custom storefronts.",
+          "projects.2.techTitle": "E-commerce Platform",
+
+          // Project 3
+          "projects.3.title": "Climate Data Dashboard",
+          "projects.3.description":
+            "Interactive dashboard visualizing global climate data with real-time updates and predictive analytics.",
+          "projects.3.techTitle": "Data Visualization",
+
+          // About Section
+          "about.title": "About Me",
+          "about.description":
+            "I'm a passionate developer and designer with over 5 years of experience creating digital products that are both beautiful and functional. My approach combines user-centered design with robust technical implementation.",
+          "about.skills": "Skills & Technologies",
+          "about.contact": "Get in touch",
+
+          // Contact Section
+          "contact.title": "Let's Work Together",
+          "contact.subtitle":
+            "Have a project in mind? I'd love to hear about it. Send me a message and let's create something amazing.",
+          "contact.form.name": "Your Name",
+          "contact.form.namePlaceholder": "John Doe",
+          "contact.form.email": "Email Address",
+          "contact.form.emailPlaceholder": "hello@example.com",
+          "contact.form.message": "Message",
+          "contact.form.messagePlaceholder": "Tell me about your project...",
+          "contact.form.submit": "Send Message",
+
+          // Footer
+          "footer.copyright": "© 2023 Alex Morgan. All rights reserved.",
+          "footer.tagline": "Crafted with passion and attention to detail.",
+
+          // Modal
+          "modal.category": "Category",
+          "modal.status": "Status",
+          "modal.completed": "Completed",
+          "modal.inDevelopment": "In Development",
+          "modal.client": "Client",
+          "modal.timeline": "Timeline",
+          "modal.technologies": "Technologies",
+          "modal.keyFeatures": "Key Features",
+          "modal.technologyStack": "Technology Stack",
+          "modal.liveDemo": "Live Demo",
+          "modal.viewCode": "View Code",
+
+          // Browser Demo
+          "browser.projects": "Projects",
+          "browser.newTab": "New Tab",
+          "browser.loading": "Loading...",
+          "browser.error": "Failed to load project",
+          "browser.selectProject": "Select a project to view",
+          "browser.desktop": "Desktop",
+          "browser.laptop": "Laptop",
+          "browser.tablet": "Tablet",
+          "browser.mobile": "Mobile",
+          "browser.projectsGallery": "Projects Gallery",
+        },
+
+        fr: {
+          // Navigation
+          "nav.home": "Accueil",
+          "nav.projects": "Projets",
+          "nav.about": "À propos",
+          "nav.contact": "Contact",
+
+          // Mobile Menu
+          "mobile.language": "Langue",
+
+          // Hero Section
+          "hero.greeting": "Bonjour, je suis",
+          "hero.name": "Alex Morgan",
+          "hero.title": "Développeur & Designer Créatif",
+          "hero.description":
+            "Je crée des expériences digitales au design élégant et aux fonctionnalités fluides. Mon portfolio présente une collection de projets qui allient créativité et technologie.",
+          "hero.viewProjects": "Voir les projets",
+          "hero.contactMe": "Me contacter",
+
+          // Projects Section
+          "projects.title": "Projets en vedette",
+          "projects.subtitle":
+            "Découvrez mes travaux récents qui combinent design innovant et technologie de pointe.",
+          "projects.viewDetails": "Voir les détails →",
+          "projects.loadMore": "Charger plus de projets",
+
+          // Project 1
+          "projects.1.title": "Application FinTech Mobile",
+          "projects.1.description":
+            "Une application de gestion financière avec une interface intuitive et une expérience utilisateur fluide pour le suivi des budgets et des investissements.",
+          "projects.1.techTitle": "Interface d'application mobile",
+
+          // Project 2
+          "projects.2.title": "Marché Artisanal",
+          "projects.2.description":
+            "Une plateforme e-commerce complète connectant les artisans avec des clients du monde entier, avec des vitrines personnalisables.",
+          "projects.2.techTitle": "Plateforme e-commerce",
+
+          // Project 3
+          "projects.3.title": "Tableau de bord des données climatiques",
+          "projects.3.description":
+            "Tableau de bord interactif visualisant les données climatiques mondiales avec mises à jour en temps réel et analyses prédictives.",
+          "projects.3.techTitle": "Visualisation de données",
+
+          // About Section
+          "about.title": "À propos de moi",
+          "about.description":
+            "Je suis un développeur et designer passionné avec plus de 5 ans d'expérience dans la création de produits digitaux à la fois beaux et fonctionnels. Mon approche combine design centré utilisateur avec une implémentation technique robuste.",
+          "about.skills": "Compétences & Technologies",
+          "about.contact": "Entrer en contact",
+
+          // Contact Section
+          "contact.title": "Travaillons ensemble",
+          "contact.subtitle":
+            "Vous avez un projet en tête ? J'adorerais en entendre parler. Envoyez-moi un message et créons quelque chose d'incroyable.",
+          "contact.form.name": "Votre nom",
+          "contact.form.namePlaceholder": "Jean Dupont",
+          "contact.form.email": "Adresse email",
+          "contact.form.emailPlaceholder": "bonjour@exemple.com",
+          "contact.form.message": "Message",
+          "contact.form.messagePlaceholder": "Parlez-moi de votre projet...",
+          "contact.form.submit": "Envoyer le message",
+
+          // Footer
+          "footer.copyright": "© 2023 Alex Morgan. Tous droits réservés.",
+          "footer.tagline": "Créé avec passion et attention aux détails.",
+
+          // Modal
+          "modal.category": "Catégorie",
+          "modal.status": "Statut",
+          "modal.completed": "Terminé",
+          "modal.inDevelopment": "En développement",
+          "modal.client": "Client",
+          "modal.timeline": "Calendrier",
+          "modal.technologies": "Technologies",
+          "modal.keyFeatures": "Fonctionnalités principales",
+          "modal.technologyStack": "Stack technologique",
+          "modal.liveDemo": "Démo en direct",
+          "modal.viewCode": "Voir le code",
+
+          // Browser Demo
+          "browser.projects": "Projets",
+          "browser.newTab": "Nouvel onglet",
+          "browser.loading": "Chargement...",
+          "browser.error": "Échec du chargement du projet",
+          "browser.selectProject": "Sélectionnez un projet à afficher",
+          "browser.desktop": "Bureau",
+          "browser.laptop": "Portable",
+          "browser.tablet": "Tablette",
+          "browser.mobile": "Mobile",
+          "browser.projectsGallery": "Galerie de projets",
+        },
+
+        de: {
+          // Navigation
+          "nav.home": "Start",
+          "nav.projects": "Projekte",
+          "nav.about": "Über mich",
+          "nav.contact": "Kontakt",
+
+          // Mobile Menu
+          "mobile.language": "Sprache",
+
+          // Hero Section
+          "hero.greeting": "Hallo, ich bin",
+          "hero.name": "Alex Morgan",
+          "hero.title": "Kreativer Entwickler & Designer",
+          "hero.description":
+            "Ich gestalte digitale Erlebnisse mit elegantem Design und nahtloser Funktionalität. Mein Portfolio zeigt eine Sammlung von Projekten, die Kreativität mit Technologie verbinden.",
+          "hero.viewProjects": "Projekte ansehen",
+          "hero.contactMe": "Kontaktieren",
+
+          // Projects Section
+          "projects.title": "Ausgewählte Projekte",
+          "projects.subtitle":
+            "Entdecken Sie meine neuesten Arbeiten, die innovatives Design mit modernster Technologie verbinden.",
+          "projects.viewDetails": "Details ansehen →",
+          "projects.loadMore": "Mehr Projekte laden",
+
+          // Project 1
+          "projects.1.title": "FinTech Mobile App",
+          "projects.1.description":
+            "Eine Finanzmanagement-App mit intuitiver Benutzeroberfläche und nahtloser Benutzererfahrung für Budgetierung und Investment-Tracking.",
+          "projects.1.techTitle": "Mobile App UI",
+
+          // Project 2
+          "projects.2.title": "Kunsthandwerksmarktplatz",
+          "projects.2.description":
+            "Eine vollständige E-Commerce-Plattform, die Kunsthandwerker mit Kunden weltweit verbindet, mit individuellen Shopfronten.",
+          "projects.2.techTitle": "E-Commerce-Plattform",
+
+          // Project 3
+          "projects.3.title": "Klimadaten-Dashboard",
+          "projects.3.description":
+            "Interaktives Dashboard zur Visualisierung globaler Klimadaten mit Echtzeit-Updates und prädiktiven Analysen.",
+          "projects.3.techTitle": "Datenvisualisierung",
+
+          // About Section
+          "about.title": "Über mich",
+          "about.description":
+            "Ich bin ein leidenschaftlicher Entwickler und Designer mit über 5 Jahren Erfahrung in der Erstellung digitaler Produkte, die sowohl schön als auch funktional sind. Mein Ansatz kombiniert nutzerzentriertes Design mit robuster technischer Umsetzung.",
+          "about.skills": "Fähigkeiten & Technologien",
+          "about.contact": "Kontakt aufnehmen",
+
+          // Contact Section
+          "contact.title": "Lassen Sie uns zusammenarbeiten",
+          "contact.subtitle":
+            "Haben Sie ein Projekt im Sinn? Ich würde gerne davon hören. Senden Sie mir eine Nachricht und lassen Sie uns etwas Erstaunliches schaffen.",
+          "contact.form.name": "Ihr Name",
+          "contact.form.namePlaceholder": "Max Mustermann",
+          "contact.form.email": "E-Mail-Adresse",
+          "contact.form.emailPlaceholder": "hallo@beispiel.com",
+          "contact.form.message": "Nachricht",
+          "contact.form.messagePlaceholder":
+            "Erzählen Sie mir von Ihrem Projekt...",
+          "contact.form.submit": "Nachricht senden",
+
+          // Footer
+          "footer.copyright": "© 2023 Alex Morgan. Alle Rechte vorbehalten.",
+          "footer.tagline": "Mit Leidenschaft und Liebe zum Detail erstellt.",
+
+          // Modal
+          "modal.category": "Kategorie",
+          "modal.status": "Status",
+          "modal.completed": "Abgeschlossen",
+          "modal.inDevelopment": "In Entwicklung",
+          "modal.client": "Kunde",
+          "modal.timeline": "Zeitplan",
+          "modal.technologies": "Technologien",
+          "modal.keyFeatures": "Hauptfunktionen",
+          "modal.technologyStack": "Technologie-Stack",
+          "modal.liveDemo": "Live-Demo",
+          "modal.viewCode": "Code ansehen",
+
+          // Browser Demo
+          "browser.projects": "Projekte",
+          "browser.newTab": "Neuer Tab",
+          "browser.loading": "Lädt...",
+          "browser.error": "Projekt konnte nicht geladen werden",
+          "browser.selectProject": "Wählen Sie ein Projekt zum Anzeigen",
+          "browser.desktop": "Desktop",
+          "browser.laptop": "Laptop",
+          "browser.tablet": "Tablet",
+          "browser.mobile": "Mobil",
+          "browser.projectsGallery": "Projektgalerie",
+        },
+      };
+
+      // Project data with real URLs (Replace these with your actual project URLs)
+      const projectData = {
+        1: {
+          titles: {
+            en: "FinTech Mobile App",
+            fr: "Application FinTech Mobile",
+            de: "FinTech Mobile App",
+          },
+          categories: {
+            en: "Mobile Application",
+            fr: "Application Mobile",
+            de: "Mobile Anwendung",
+          },
+          descriptions: {
+            en: "A financial management app with intuitive UI and seamless user experience for budgeting and investment tracking.",
+            fr: "Une application de gestion financière avec une interface intuitive et une expérience utilisateur fluide pour le suivi des budgets et des investissements.",
+            de: "Eine umfassende Finanzmanagement-Anwendung, die Benutzern hilft, Ausgaben zu verfolgen, Budgets zu erstellen und Investitionen zu überwachen.",
+          },
+          longDescriptions: {
+            en: "This FinTech mobile app was built with a focus on user experience and data security. The application integrates with multiple banking APIs to provide real-time transaction tracking and automated categorization.",
+            fr: "Cette application mobile FinTech a été construite en mettant l'accent sur l'expérience utilisateur et la sécurité des données. L'application s'intègre à plusieurs API bancaires pour fournir un suivi des transactions en temps réel et une catégorisation automatisée.",
+            de: "Diese FinTech-Mobile-App wurde mit Fokus auf Benutzererfahrung und Datensicherheit entwickelt. Die Anwendung integriert mehrere Banking-APIs für Echtzeit-Transaktionsverfolgung und automatisierte Kategorisierung.",
+          },
+          technologies: [
+            "React Native",
+            "Redux",
+            "Node.js",
+            "MongoDB",
+            "Firebase",
+            "Stripe API",
+          ],
+          timeline: "3 months",
+          status: {
+            en: "Completed",
+            fr: "Terminé",
+            de: "Abgeschlossen",
+          },
+          features: {
+            en: [
+              "Real-time expense tracking",
+              "Automated budget creation",
+              "Investment portfolio monitoring",
+              "AI-powered financial insights",
+              "Secure multi-bank integration",
+              "Customizable financial goals",
+            ],
+            fr: [
+              "Suivi des dépenses en temps réel",
+              "Création automatisée de budget",
+              "Surveillance du portefeuille d'investissement",
+              "Insights financiers alimentés par IA",
+              "Intégration bancaire multi-banque sécurisée",
+              "Objectifs financiers personnalisables",
+            ],
+            de: [
+              "Echtzeit-Ausgabenverfolgung",
+              "Automatisierte Budgeterstellung",
+              "Investmentportfolio-Überwachung",
+              "KI-gestützte Finanzeinblicke",
+              "Sichere Multi-Bank-Integration",
+              "Anpassbare Finanzziele",
+            ],
+          },
+          client: {
+            en: "FinTech Startup Inc.",
+            fr: "Startup FinTech Inc.",
+            de: "FinTech Startup GmbH",
+          },
+          // REPLACE THESE WITH YOUR ACTUAL PROJECT URLS
+          //demoUrl: "file:///E:/courses/Business/portfolio_deep_seek/test.html", // Your deployed FinTech app
+          demoUrl: "https://ayoub-elassari.github.io/HTML_CSS_TEMPLATE1/",
+          githubLink: "https://github.com/yourusername/fintech-app",
+          thumbnail: "mobile",
+          devicePreference: "mobile",
+        },
+        2: {
+          titles: {
+            en: "Artisan Marketplace",
+            fr: "Marché Artisanal",
+            de: "Kunsthandwerksmarktplatz",
+          },
+          categories: {
+            en: "E-commerce Platform",
+            fr: "Plateforme e-commerce",
+            de: "E-Commerce-Plattform",
+          },
+          descriptions: {
+            en: "A modern e-commerce platform connecting independent artisans with customers worldwide.",
+            fr: "Une plateforme e-commerce moderne connectant les artisans indépendants avec des clients du monde entier.",
+            de: "Eine moderne E-Commerce-Plattform, die unabhängige Kunsthandwerker mit Kunden weltweit verbindet.",
+          },
+          longDescriptions: {
+            en: "This platform was designed to empower artisans by providing them with professional digital storefronts without requiring technical expertise.",
+            fr: "Cette plateforme a été conçue pour autonomiser les artisans en leur fournissant des vitrines digitales professionnelles sans nécessiter d'expertise technique.",
+            de: "Diese Plattform wurde entwickelt, um Kunsthandwerkern professionelle digitale Shopfronten zur Verfügung zu stellen, ohne technisches Fachwissen zu erfordern.",
+          },
+          technologies: [
+            "Vue.js",
+            "Vuex",
+            "Node.js",
+            "Express",
+            "MongoDB",
+            "Stripe",
+            "AWS S3",
+          ],
+          timeline: "4 months",
+          status: {
+            en: "Live",
+            fr: "En ligne",
+            de: "Live",
+          },
+          features: {
+            en: [
+              "Customizable artisan storefronts",
+              "Secure payment processing",
+              "Inventory management system",
+              "Review and rating system",
+              "Shipping integration",
+              "Marketing tools for sellers",
+            ],
+            fr: [
+              "Vitrines artisanales personnalisables",
+              "Traitement de paiement sécurisé",
+              "Système de gestion des stocks",
+              "Système d'avis et d'évaluation",
+              "Intégration d'expédition",
+              "Outils marketing pour les vendeurs",
+            ],
+            de: [
+              "Anpassbare Kunsthandwerker-Shopfronten",
+              "Sichere Zahlungsabwicklung",
+              "Lagerverwaltungssystem",
+              "Bewertungs- und Rezensionssystem",
+              "Versandintegration",
+              "Marketing-Tools für Verkäufer",
+            ],
+          },
+          client: {
+            en: "Artisan Collective",
+            fr: "Collectif Artisanal",
+            de: "Kunsthandwerks-Kollektiv",
+          },
+          // REPLACE THESE WITH YOUR ACTUAL PROJECT URLS
+          demoUrl: "https://your-ecommerce-store.vercel.app", // Your deployed e-commerce site
+          githubLink: "https://github.com/yourusername/ecommerce-store",
+          thumbnail: "shopping",
+          devicePreference: "desktop",
+        },
+        3: {
+          titles: {
+            en: "Climate Data Dashboard",
+            fr: "Tableau de bord des données climatiques",
+            de: "Klimadaten-Dashboard",
+          },
+          categories: {
+            en: "Data Visualization",
+            fr: "Visualisation de données",
+            de: "Datenvisualisierung",
+          },
+          descriptions: {
+            en: "An interactive dashboard for visualizing and analyzing global climate data.",
+            fr: "Un tableau de bord interactif pour visualiser et analyser les données climatiques mondiales.",
+            de: "Ein interaktives Dashboard zur Visualisierung und Analyse globaler Klimadaten.",
+          },
+          longDescriptions: {
+            en: "This data visualization tool was developed for climate researchers and policymakers to better understand climate patterns.",
+            fr: "Cet outil de visualisation de données a été développé pour les chercheurs climatiques et les décideurs pour mieux comprendre les modèles climatiques.",
+            de: "Dieses Datenvisualisierungstool wurde für Klimaforscher und politische Entscheidungsträger entwickelt, um Klimamuster besser zu verstehen.",
+          },
+          technologies: [
+            "D3.js",
+            "Python",
+            "Flask",
+            "PostgreSQL",
+            "Chart.js",
+            "Leaflet",
+            "Docker",
+          ],
+          timeline: "5 months",
+          status: {
+            en: "In Development",
+            fr: "En développement",
+            de: "In Entwicklung",
+          },
+          features: {
+            en: [
+              "Real-time climate data visualization",
+              "Interactive global heat maps",
+              "Historical trend analysis",
+              "Predictive modeling tools",
+              "Custom data export options",
+              "Multi-source data integration",
+            ],
+            fr: [
+              "Visualisation de données climatiques en temps réel",
+              "Cartes thermiques mondiales interactives",
+              "Analyse des tendances historiques",
+              "Outils de modélisation prédictive",
+              "Options d'export de données personnalisées",
+              "Intégration de données multi-sources",
+            ],
+            de: [
+              "Echtzeit-Klimadatenvisualisierung",
+              "Interaktive globale Wärmekarten",
+              "Historische Trendanalyse",
+              "Prädiktive Modellierungswerkzeuge",
+              "Benutzerdefinierte Datenexportoptionen",
+              "Multi-Quellen-Datenintegration",
+            ],
+          },
+          client: {
+            en: "Climate Research Institute",
+            fr: "Institut de recherche climatique",
+            de: "Klimaforschungsinstitut",
+          },
+          // REPLACE THESE WITH YOUR ACTUAL PROJECT URLS
+          demoUrl: "https://your-dashboard-app.vercel.app", // Your deployed dashboard
+          githubLink: "https://github.com/yourusername/dashboard-app",
+          thumbnail: "chart",
+          devicePreference: "desktop",
+        },
+      };
+
+      // Additional projects that you can deploy (add your URLs here)
+      const additionalProjects = [
+        {
+          id: "weather-app",
+          title: "Weather App",
+          url: "https://your-weather-app.vercel.app", // Your deployed weather app
+          thumbnail: "cloud-sun",
+          category: "Web Application",
+          description: "Real-time weather forecasting application",
+        },
+        {
+          id: "task-manager",
+          title: "Task Manager",
+          url: "https://your-task-manager.vercel.app", // Your deployed task manager
+          thumbnail: "tasks",
+          category: "Productivity App",
+          description: "Advanced task management with team collaboration",
+        },
+        {
+          id: "portfolio-template",
+          title: "Portfolio Template",
+          url: "https://your-portfolio-template.vercel.app", // Your deployed portfolio template
+          thumbnail: "file-code",
+          category: "Template",
+          description: "Responsive portfolio template for developers",
+        },
+        {
+          id: "chat-app",
+          title: "Chat Application",
+          url: "https://your-chat-app.vercel.app", // Your deployed chat app
+          thumbnail: "comments",
+          category: "Communication",
+          description: "Real-time chat application with WebSockets",
+        },
+        {
+          id: "recipe-finder",
+          title: "Recipe Finder",
+          url: "https://your-recipe-app.vercel.app", // Your deployed recipe app
+          thumbnail: "utensils",
+          category: "Food & Cooking",
+          description: "Recipe discovery with ingredient search",
+        },
+        {
+          id: "expense-tracker",
+          title: "Expense Tracker",
+          url: "https://your-expense-tracker.vercel.app", // Your deployed expense tracker
+          thumbnail: "chart-pie",
+          category: "Finance",
+          description: "Personal finance and expense tracking",
+        },
+      ];
+
+      // Current language state
+      let currentLang = "en";
+      let currentBrowserProject = null;
+      let browserHistory = [];
+      let currentHistoryIndex = -1;
+      let browserTabs = [];
+      let currentTabIndex = 0;
+      let currentDevice = "desktop";
+
+      // Device dimensions for each size
+      const deviceDimensions = {
+        desktop: { width: 1200, height: 800, label: "1200×800" },
+        laptop: { width: 900, height: 600, label: "900×600" },
+        tablet: { width: 600, height: 800, label: "600×800" },
+        mobile: { width: 320, height: 600, label: "320×600" },
+      };
+
+      // Animation on scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add animation classes on load
+        const fadeElements = document.querySelectorAll(".fade-in, .slide-up");
+        fadeElements.forEach((el) => {
+          el.classList.add("opacity-0");
+        });
+
+        // Trigger animations after a short delay
+        setTimeout(() => {
+          fadeElements.forEach((el) => {
+            el.classList.remove("opacity-0");
+          });
+        }, 100);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+
+            // Close mobile menu if open
+            closeMobileMenu();
+          });
+        });
+
+        // Desktop Language Switcher functionality
+        const langCurrent = document.querySelector(".lang-current");
+        const langDropdown = document.querySelector(".lang-dropdown");
+        const langOptions = document.querySelectorAll(".lang-option");
+
+        // Toggle dropdown
+        if (langCurrent) {
+          langCurrent.addEventListener("click", function () {
+            langDropdown.classList.toggle("active");
+          });
+
+          // Close dropdown when clicking outside
+          document.addEventListener("click", function (e) {
+            if (!e.target.closest(".lang-switcher")) {
+              langDropdown.classList.remove("active");
+            }
+          });
+
+          // Change language from desktop dropdown
+          langOptions.forEach((option) => {
+            option.addEventListener("click", function () {
+              const selectedLang = this.getAttribute("data-lang");
+              changeLanguage(selectedLang);
+
+              // Update active class
+              langOptions.forEach((opt) => opt.classList.remove("active"));
+              this.classList.add("active");
+
+              // Update current language display
+              const flagImg = langCurrent.querySelector("img");
+              const flagSrc = this.querySelector("img").src;
+              const langText = this.querySelector("span")
+                .textContent.substring(0, 2)
+                .toUpperCase();
+
+              flagImg.src = flagSrc;
+              langCurrent.querySelector(".lang-current-text").textContent =
+                langText;
+
+              // Close dropdown
+              langDropdown.classList.remove("active");
+            });
+          });
+        }
+
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const closeMobileMenuButton =
+          document.getElementById("closeMobileMenu");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+        const mobileLangOptions = document.querySelectorAll(
+          ".mobile-lang-option",
+        );
+
+        // Open mobile menu
+        if (mobileMenuButton) {
+          mobileMenuButton.addEventListener("click", function () {
+            mobileMenu.classList.add("active");
+            mobileMenuOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+          mobileMenu.classList.remove("active");
+          mobileMenuOverlay.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+
+        // Close mobile menu when clicking close button
+        if (closeMobileMenuButton) {
+          closeMobileMenuButton.addEventListener("click", closeMobileMenu);
+        }
+
+        // Close mobile menu when clicking overlay
+        if (mobileMenuOverlay) {
+          mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+        }
+
+        // Change language from mobile menu
+        mobileLangOptions.forEach((option) => {
+          option.addEventListener("click", function () {
+            const selectedLang = this.getAttribute("data-lang");
+            changeLanguage(selectedLang);
+
+            // Update active class in both desktop and mobile
+            langOptions.forEach((opt) => opt.classList.remove("active"));
+            mobileLangOptions.forEach((opt) => opt.classList.remove("active"));
+
+            // Find and activate the corresponding option
+            document
+              .querySelector(`.lang-option[data-lang="${selectedLang}"]`)
+              .classList.add("active");
+            document
+              .querySelector(`.mobile-lang-option[data-lang="${selectedLang}"]`)
+              .classList.add("active");
+
+            // Update current language display in desktop
+            const flagImg = langCurrent.querySelector("img");
+            const flagSrc = this.querySelector("img").src;
+            const langText = this.querySelector("span")
+              .textContent.substring(0, 2)
+              .toUpperCase();
+
+            flagImg.src = flagSrc;
+            langCurrent.querySelector(".lang-current-text").textContent =
+              langText;
+
+            // Close mobile menu
+            closeMobileMenu();
+          });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById("projectModal");
+        const modalContent = document.getElementById("modalContent");
+        const closeModal = document.querySelector(".modal-close");
+
+        // Open modal when clicking "View Details"
+        document.querySelectorAll(".view-details").forEach((button) => {
+          button.addEventListener("click", function (e) {
+            e.preventDefault();
+            const projectId = this.getAttribute("data-project");
+            showProjectDetails(projectId);
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+          });
+        });
+
+        // Close modal when clicking close button
+        closeModal.addEventListener("click", function () {
+          modal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        });
+
+        // Close modal when clicking outside content
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) {
+            modal.classList.remove("active");
+            document.body.style.overflow = "auto";
+          }
+        });
+
+        // Browser Demo Functionality
+        const browserDemo = document.getElementById("browserDemo");
+        const browserClose = document.getElementById("browserClose");
+        const browserProjects = document.getElementById("browserProjects");
+        const browserNewTab = document.getElementById("browserNewTab");
+        const browserBack = document.getElementById("browserBack");
+        const browserForward = document.getElementById("browserForward");
+        const browserRefresh = document.getElementById("browserRefresh");
+        const browserUrl = document.getElementById("browserUrl");
+        const browserGo = document.getElementById("browserGo");
+        const browserIframe = document.getElementById("browserIframe");
+        const browserLoader = document.getElementById("browserLoader");
+        const browserDimensions = document.getElementById("browserDimensions");
+        const projectsGallery = document.getElementById("projectsGallery");
+        const addTabBtn = document.getElementById("addTabBtn");
+        const browserTabsContainer = document.getElementById("browserTabs");
+        const deviceButtons = document.querySelectorAll(".device-btn");
+
+        // Open browser demo
+        function openBrowserDemo(projectId = null, url = null, title = null) {
+          // Close modal if open
+          modal.classList.remove("active");
+
+          // Initialize browser
+          initializeBrowser();
+
+          // Open browser
+          browserDemo.classList.add("active");
+          document.body.style.overflow = "hidden";
+
+          // Load project if specified
+          if (projectId && projectData[projectId]) {
+            const project = projectData[projectId];
+            currentBrowserProject = projectId;
+            loadProjectInBrowser(project.demoUrl, project.titles[currentLang]);
+
+            // Set preferred device
+            if (project.devicePreference) {
+              switchDevice(project.devicePreference);
+            }
+          } else if (url) {
+            loadProjectInBrowser(url, title || "External Project");
+          } else {
+            // Show projects gallery by default
+            showProjectsGallery();
+          }
+        }
+
+        // Initialize browser
+        function initializeBrowser() {
+          // Clear history
+          browserHistory = [];
+          currentHistoryIndex = -1;
+
+          // Initialize tabs
+          browserTabs = [
+            {
+              id: "tab-1",
+              title: "New Tab",
+              url: "about:blank",
+              active: true,
+            },
+          ];
+          currentTabIndex = 0;
+          updateTabs();
+
+          // Update browser controls
+          updateBrowserControls();
+        }
+
+        // Update browser controls
+        function updateBrowserControls() {
+          browserBack.disabled = currentHistoryIndex <= 0;
+          browserForward.disabled =
+            currentHistoryIndex >= browserHistory.length - 1;
+        }
+
+        // Update tabs display
+        function updateTabs() {
+          browserTabsContainer.innerHTML = "";
+
+          browserTabs.forEach((tab, index) => {
+            const tabElement = document.createElement("div");
+            tabElement.className = `browser-tab ${tab.active ? "active" : ""}`;
+            tabElement.innerHTML = `
+                        <i class="fas fa-${getTabIcon(tab.url)}"></i>
+                        <span>${tab.title}</span>
+                        <div class="tab-close" data-tab-id="${tab.id}">×</div>
+                    `;
+
+            // Tab click event
+            tabElement.addEventListener("click", (e) => {
+              if (!e.target.classList.contains("tab-close")) {
+                switchTab(tab.id);
+              }
+            });
+
+            // Tab close event
+            const closeBtn = tabElement.querySelector(".tab-close");
+            closeBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              closeTab(tab.id);
+            });
+
+            browserTabsContainer.appendChild(tabElement);
+          });
+
+          // Update URL for active tab
+          const activeTab = browserTabs.find((tab) => tab.active);
+          if (activeTab) {
+            browserUrl.value = activeTab.url;
+          }
+        }
+
+        // Get tab icon based on URL
+        function getTabIcon(url) {
+          if (url === "about:blank") return "plus";
+          if (url.includes("github")) return "code-branch";
+          if (url.includes("vercel") || url.includes("netlify")) return "cloud";
+          if (url.includes("localhost")) return "server";
+          return "globe";
+        }
+
+        // Switch tab
+        function switchTab(tabId) {
+          browserTabs.forEach((tab, index) => {
+            tab.active = tab.id === tabId;
+            if (tab.active) {
+              currentTabIndex = index;
+              // Load tab content
+              loadUrlInIframe(tab.url, tab.title);
+            }
+          });
+          updateTabs();
+        }
+
+        // Close tab
+        function closeTab(tabId) {
+          if (browserTabs.length <= 1) return;
+
+          const tabIndex = browserTabs.findIndex((tab) => tab.id === tabId);
+          browserTabs.splice(tabIndex, 1);
+
+          // If closed tab was active, switch to another tab
+          const wasActive =
+            browserTabs[tabIndex] && browserTabs[tabIndex].active;
+          if (wasActive) {
+            const newActiveIndex = Math.max(0, tabIndex - 1);
+            browserTabs[newActiveIndex].active = true;
+            currentTabIndex = newActiveIndex;
+            loadUrlInIframe(
+              browserTabs[newActiveIndex].url,
+              browserTabs[newActiveIndex].title,
+            );
+          }
+
+          updateTabs();
+        }
+
+        // Add new tab
+        function addNewTab(url = "about:blank", title = "New Tab") {
+          const tabId = "tab-" + Date.now();
+          browserTabs.forEach((tab) => (tab.active = false));
+          browserTabs.push({
+            id: tabId,
+            title: title,
+            url: url,
+            active: true,
+          });
+          currentTabIndex = browserTabs.length - 1;
+          updateTabs();
+
+          if (url !== "about:blank") {
+            loadUrlInIframe(url, title);
+          } else {
+            showProjectsGallery();
+          }
+        }
+
+        // Load project in browser
+        function loadProjectInBrowser(url, title) {
+          // Add to history
+          browserHistory.push({ url, title });
+          currentHistoryIndex = browserHistory.length - 1;
+          updateBrowserControls();
+
+          // Update active tab
+          const activeTab = browserTabs.find((tab) => tab.active);
+          if (activeTab) {
+            activeTab.url = url;
+            activeTab.title = title;
+            updateTabs();
+          }
+
+          // Load in iframe
+          loadUrlInIframe(url, title);
+        }
+
+        // Load URL in iframe
+        function loadUrlInIframe(url, title) {
+          // Show loader
+          browserLoader.style.display = "block";
+
+          // Update browser title
+          document.getElementById("browserProjectTitle").textContent = title;
+
+          // Update URL bar
+          browserUrl.value = url;
+
+          // Load in all device iframes
+          const iframes = [
+            "browserIframe",
+            "browserIframeLaptop",
+            "browserIframeTablet",
+            "browserIframeMobile",
+          ];
+
+          iframes.forEach((iframeId) => {
+            const iframe = document.getElementById(iframeId);
+            iframe.src = url;
+
+            // Handle iframe load
+            iframe.onload = function () {
+              browserLoader.style.display = "none";
+              // Update dimensions display
+              const dimensions = deviceDimensions[currentDevice];
+              browserDimensions.textContent = dimensions.label;
+            };
+
+            // Handle iframe errors
+            iframe.onerror = function () {
+              browserLoader.style.display = "none";
+              // Show error message in iframe
+              iframe.contentDocument.body.innerHTML = `
+                            <div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; color: #666; font-family: 'Inter', sans-serif;">
+                                <div style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ff5f57; margin-bottom: 20px;"></i>
+                                    <h2 style="margin-bottom: 10px;">${translations[currentLang]["browser.error"]}</h2>
+                                    <p>Could not load: ${url}</p>
+                                    <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">
+                                        Make sure the URL is correct and the project is deployed.
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+            };
+          });
+
+          // Hide projects gallery
+          projectsGallery.style.display = "none";
+        }
+
+        // Switch device view
+        function switchDevice(device) {
+          currentDevice = device;
+
+          // Update device buttons
+          deviceButtons.forEach((btn) => {
+            if (btn.getAttribute("data-device") === device) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          });
+
+          // Show selected device frame
+          const deviceFrames = [
+            "deviceDesktop",
+            "deviceLaptop",
+            "deviceTablet",
+            "deviceMobile",
+          ];
+          deviceFrames.forEach((frameId) => {
+            const frame = document.getElementById(frameId);
+            if (
+              frameId ===
+              "device" + device.charAt(0).toUpperCase() + device.slice(1)
+            ) {
+              frame.classList.add("active");
+            } else {
+              frame.classList.remove("active");
+            }
+          });
+
+          // Update dimensions display
+          const dimensions = deviceDimensions[device];
+          browserDimensions.textContent = dimensions.label;
+        }
+
+        // Show projects gallery
+        function showProjectsGallery() {
+          projectsGallery.style.display = "grid";
+          projectsGallery.innerHTML = "";
+
+          // Add featured projects
+          Object.keys(projectData).forEach((projectId) => {
+            const project = projectData[projectId];
+            const projectElement = createProjectThumbnail(projectId, project);
+            projectsGallery.appendChild(projectElement);
+          });
+
+          // Add additional projects
+          additionalProjects.forEach((project) => {
+            const projectElement = createAdditionalProjectThumbnail(project);
+            projectsGallery.appendChild(projectElement);
+          });
+        }
+
+        // Create project thumbnail
+        function createProjectThumbnail(projectId, project) {
+          const div = document.createElement("div");
+          div.className = "demo-project";
+          div.innerHTML = `
+                    <div class="demo-project-thumb">
+                        <i class="fas fa-${project.thumbnail || "globe"}"></i>
+                    </div>
+                    <div class="demo-project-info">
+                        <div class="demo-project-title">${project.titles[currentLang]}</div>
+                        <div class="demo-project-url">${project.demoUrl}</div>
+                    </div>
+                `;
+
+          div.addEventListener("click", () => {
+            loadProjectInBrowser(project.demoUrl, project.titles[currentLang]);
+            if (project.devicePreference) {
+              switchDevice(project.devicePreference);
+            }
+          });
+
+          return div;
+        }
+
+        // Create additional project thumbnail
+        function createAdditionalProjectThumbnail(project) {
+          const div = document.createElement("div");
+          div.className = "demo-project";
+          div.innerHTML = `
+                    <div class="demo-project-thumb">
+                        <i class="fas fa-${project.thumbnail}"></i>
+                    </div>
+                    <div class="demo-project-info">
+                        <div class="demo-project-title">${project.title}</div>
+                        <div class="demo-project-url">${project.url}</div>
+                    </div>
+                `;
+
+          div.addEventListener("click", () => {
+            loadProjectInBrowser(project.url, project.title);
+          });
+
+          return div;
+        }
+
+        // Browser event listeners
+        browserClose.addEventListener("click", () => {
+          browserDemo.classList.remove("active");
+          document.body.style.overflow = "auto";
+        });
+
+        browserProjects.addEventListener("click", showProjectsGallery);
+
+        browserNewTab.addEventListener("click", () => {
+          addNewTab();
+          showProjectsGallery();
+        });
+
+        addTabBtn.addEventListener("click", () => {
+          addNewTab();
+          showProjectsGallery();
+        });
+
+        browserBack.addEventListener("click", () => {
+          if (currentHistoryIndex > 0) {
+            currentHistoryIndex--;
+            const historyItem = browserHistory[currentHistoryIndex];
+            loadProjectInBrowser(historyItem.url, historyItem.title);
+          }
+          updateBrowserControls();
+        });
+
+        browserForward.addEventListener("click", () => {
+          if (currentHistoryIndex < browserHistory.length - 1) {
+            currentHistoryIndex++;
+            const historyItem = browserHistory[currentHistoryIndex];
+            loadProjectInBrowser(historyItem.url, historyItem.title);
+          }
+          updateBrowserControls();
+        });
+
+        browserRefresh.addEventListener("click", () => {
+          const activeTab = browserTabs.find((tab) => tab.active);
+          if (activeTab && activeTab.url !== "about:blank") {
+            loadUrlInIframe(activeTab.url, activeTab.title);
+          }
+        });
+
+        browserGo.addEventListener("click", () => {
+          const url = browserUrl.value.trim();
+          if (url && url !== "about:blank") {
+            loadProjectInBrowser(url, "Custom URL");
+          }
+        });
+
+        browserUrl.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") {
+            browserGo.click();
+          }
+        });
+
+        // Device switching
+        deviceButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const device = button.getAttribute("data-device");
+            switchDevice(device);
+          });
+        });
+
+        // Close browser when clicking outside content (but not on toolbar)
+        browserDemo.addEventListener("click", (e) => {
+          if (e.target === browserDemo) {
+            browserDemo.classList.remove("active");
+            document.body.style.overflow = "auto";
+          }
+        });
+
+        // Function to change language
+        function changeLanguage(lang) {
+          currentLang = lang;
+
+          // Update all elements with data-key attribute
+          document.querySelectorAll("[data-key]").forEach((element) => {
+            const key = element.getAttribute("data-key");
+            if (translations[lang] && translations[lang][key]) {
+              if (
+                element.tagName === "INPUT" ||
+                element.tagName === "TEXTAREA"
+              ) {
+                element.setAttribute("placeholder", translations[lang][key]);
+              } else {
+                element.textContent = translations[lang][key];
+              }
+            }
+          });
+
+          // Update browser controls
+          if (browserDemo.classList.contains("active")) {
+            document.getElementById("browserProjects").innerHTML =
+              `<i class="fas fa-th-large"></i> ${translations[lang]["browser.projects"]}`;
+            document.getElementById("browserNewTab").innerHTML =
+              `<i class="fas fa-plus"></i> ${translations[lang]["browser.newTab"]}`;
+
+            // Update device buttons
+            deviceButtons.forEach((btn) => {
+              const device = btn.getAttribute("data-device");
+              btn.innerHTML = `<i class="fas fa-${getDeviceIcon(device)}"></i> ${translations[lang][`browser.${device}`]}`;
+            });
+
+            // Update active tab title if it's a project
+            const activeTab = browserTabs.find((tab) => tab.active);
+            if (
+              activeTab &&
+              currentBrowserProject &&
+              projectData[currentBrowserProject]
+            ) {
+              activeTab.title = projectData[currentBrowserProject].titles[lang];
+              document.getElementById("browserProjectTitle").textContent =
+                activeTab.title;
+              updateTabs();
+            }
+          }
+
+          // Update modal if it's open
+          const openModal = document.querySelector(".modal.active");
+          if (openModal) {
+            const activeProject = modalContent.getAttribute("data-project");
+            if (activeProject) {
+              showProjectDetails(activeProject);
+            }
+          }
+        }
+
+        // Get device icon
+        function getDeviceIcon(device) {
+          switch (device) {
+            case "desktop":
+              return "desktop";
+            case "laptop":
+              return "laptop";
+            case "tablet":
+              return "tablet-alt";
+            case "mobile":
+              return "mobile-alt";
+            default:
+              return "desktop";
+          }
+        }
+
+        // Function to display project details in modal
+        function showProjectDetails(projectId) {
+          const project = projectData[projectId];
+          const lang = currentLang;
+
+          // Store active project ID for language changes
+          modalContent.setAttribute("data-project", projectId);
+
+          // Create technology progress bars
+          let techProgress = "";
+          project.technologies.forEach((tech) => {
+            const percentage = Math.floor(Math.random() * 40) + 60;
+            techProgress += `
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium">${tech}</span>
+                                <span class="text-gray-600">${percentage}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+                    `;
+          });
+
+          // Create features list
+          let featuresList = "";
+          project.features[lang].forEach((feature) => {
+            featuresList += `<li class="flex items-start mb-2"><i class="fas fa-check text-green-500 mr-3 mt-1"></i> ${feature}</li>`;
+          });
+
+          // Get translations for modal text
+          const modalText = {
+            category: translations[lang]["modal.category"] || "Category",
+            status: translations[lang]["modal.status"] || "Status",
+            client: translations[lang]["modal.client"] || "Client",
+            timeline: translations[lang]["modal.timeline"] || "Timeline",
+            technologies:
+              translations[lang]["modal.technologies"] || "Technologies",
+            keyFeatures:
+              translations[lang]["modal.keyFeatures"] || "Key Features",
+            technologyStack:
+              translations[lang]["modal.technologyStack"] || "Technology Stack",
+            liveDemo: translations[lang]["modal.liveDemo"] || "Live Demo",
+            viewCode: translations[lang]["modal.viewCode"] || "View Code",
+          };
+
+          // Set modal content
+          modalContent.innerHTML = `
+                    <div class="p-8">
+                        <div class="flex flex-col lg:flex-row gap-8 mb-8">
+                            <div class="lg:w-2/3">
+                                <div class="flex items-center mb-4">
+                                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">${project.categories[lang]}</span>
+                                    <span class="ml-4 px-3 py-1 rounded-full text-sm font-medium ${project.status[lang] === "Completed" || project.status[lang] === "Terminé" || project.status[lang] === "Abgeschlossen" || project.status[lang] === "Live" || project.status[lang] === "En ligne" ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800"}">${project.status[lang]}</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-gray-800 mb-4">${project.titles[lang]}</h3>
+                                <p class="text-gray-600 mb-6">${project.longDescriptions[lang]}</p>
+                            </div>
+                            <div class="lg:w-1/3 bg-gray-50 p-6 rounded-xl">
+                                <h4 class="text-xl font-bold text-gray-800 mb-4">${modalText.category}</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">${modalText.client}:</span>
+                                        <span class="font-medium">${project.client[lang]}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">${modalText.timeline}:</span>
+                                        <span class="font-medium">${project.timeline}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">${modalText.technologies}:</span>
+                                        <span class="font-medium">${project.technologies.length}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">${modalText.status}:</span>
+                                        <span class="font-medium">${project.status[lang]}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">${modalText.keyFeatures}</h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${featuresList}
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">${modalText.technologyStack}</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${techProgress}
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="live-demo-btn bg-gradient-to-r from-purple-600 to-blue-500 text-white px-6 py-3 rounded-lg font-semibold text-center hover:shadow-lg transition-shadow border-none cursor-pointer" data-project="${projectId}">
+                                <i class="fas fa-external-link-alt mr-2"></i> ${modalText.liveDemo}
+                            </button>
+                            <a href="${project.githubLink}" target="_blank" class="bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold text-center hover:bg-gray-900 transition-colors">
+                                <i class="fab fa-github mr-2"></i> ${modalText.viewCode}
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+          // Add event listener to the live demo button
+          const liveDemoBtn = modalContent.querySelector(".live-demo-btn");
+          if (liveDemoBtn) {
+            liveDemoBtn.addEventListener("click", function () {
+              const projectId = this.getAttribute("data-project");
+              openBrowserDemo(projectId);
+            });
+          }
+
+          // Animate progress bars after a short delay
+          setTimeout(() => {
+            document.querySelectorAll(".progress-fill").forEach((bar) => {
+              const width = bar.style.width;
+              bar.style.width = "0";
+              setTimeout(() => {
+                bar.style.width = width;
+              }, 100);
+            });
+          }, 300);
+        }
+
+        // Load more projects button
+        document
+          .getElementById("loadMore")
+          .addEventListener("click", function () {
+            const newProjects = [
+              {
+                id: 4,
+                titles: {
+                  en: "Travel Planning App",
+                  fr: "Application de planification de voyage",
+                  de: "Reiseplanungs-App",
+                },
+                categories: {
+                  en: "AI Application",
+                  fr: "Application IA",
+                  de: "KI-Anwendung",
+                },
+                descriptions: {
+                  en: "An AI-powered travel itinerary planner with personalized recommendations and booking integration.",
+                  fr: "Un planificateur d'itinéraire de voyage alimenté par IA avec des recommandations personnalisées et une intégration de réservation.",
+                  de: "Ein KI-gestützter Reiseplaner mit personalisierten Empfehlungen und Buchungsintegration.",
+                },
+                color: "from-indigo-500 to-blue-600",
+                icon: "fas fa-plane",
+                demoUrl: "https://your-travel-app.vercel.app",
+                thumbnail: "plane",
+              },
+              {
+                id: 5,
+                titles: {
+                  en: "Health & Fitness Tracker",
+                  fr: "Suivi santé et fitness",
+                  de: "Gesundheits- & Fitness-Tracker",
+                },
+                categories: {
+                  en: "Health & Wellness",
+                  fr: "Santé & Bien-être",
+                  de: "Gesundheit & Wellness",
+                },
+                descriptions: {
+                  en: "A comprehensive fitness tracking application with workout plans, nutrition logging, and progress analytics.",
+                  fr: "Une application complète de suivi de fitness avec plans d'entraînement, journal nutritionnel et analyses de progression.",
+                  de: "Eine umfassende Fitness-Tracking-Anwendung mit Trainingsplänen, Ernährungstagebuch und Fortschrittsanalysen.",
+                },
+                color: "from-emerald-500 to-teal-600",
+                icon: "fas fa-heartbeat",
+                demoUrl: "https://your-fitness-app.vercel.app",
+                thumbnail: "heartbeat",
+              },
+              {
+                id: 6,
+                titles: {
+                  en: "Sustainable Energy Dashboard",
+                  fr: "Tableau de bord d'énergie durable",
+                  de: "Nachhaltiges Energie-Dashboard",
+                },
+                categories: {
+                  en: "Energy Management",
+                  fr: "Gestion de l'énergie",
+                  de: "Energiemanagement",
+                },
+                descriptions: {
+                  en: "Real-time monitoring and visualization of renewable energy production and consumption metrics.",
+                  fr: "Surveillance en temps réel et visualisation des métriques de production et consommation d'énergie renouvelable.",
+                  de: "Echtzeit-Überwachung und Visualisierung von erneuerbaren Energieproduktions- und Verbrauchskennzahlen.",
+                },
+                color: "from-amber-500 to-orange-600",
+                icon: "fas fa-leaf",
+                demoUrl: "https://your-energy-dashboard.vercel.app",
+                thumbnail: "leaf",
+              },
+            ];
+
+            const projectsContainer = document.querySelector("#projects .grid");
+
+            newProjects.forEach((project, index) => {
+              // Add to projectData for modal
+              projectData[project.id] = {
+                titles: project.titles,
+                categories: project.categories,
+                descriptions: project.descriptions,
+                longDescriptions: {
+                  en: `${project.descriptions.en} This project was developed to address specific challenges in the industry. The solution includes advanced features and optimizations for performance and user experience.`,
+                  fr: `${project.descriptions.fr} Ce projet a été développé pour répondre à des défis spécifiques de l'industrie. La solution comprend des fonctionnalités avancées et des optimisations pour la performance et l'expérience utilisateur.`,
+                  de: `${project.descriptions.de} Dieses Projekt wurde entwickelt, um spezifische Herausforderungen in der Branche zu adressieren. Die Lösung umfasst erweiterte Funktionen und Optimierungen für Leistung und Benutzererfahrung.`,
+                },
+                technologies: ["React", "Node.js", "MongoDB", "Docker", "AWS"],
+                timeline: `${Math.floor(Math.random() * 3) + 2} months`,
+                status: {
+                  en: index === 0 ? "Completed" : "In Development",
+                  fr: index === 0 ? "Terminé" : "En développement",
+                  de: index === 0 ? "Abgeschlossen" : "In Entwicklung",
+                },
+                features: {
+                  en: [
+                    "Advanced AI algorithms",
+                    "Real-time data processing",
+                    "Mobile-responsive design",
+                    "Secure user authentication",
+                    "Custom analytics dashboard",
+                    "Third-party API integration",
+                  ],
+                  fr: [
+                    "Algorithmes IA avancés",
+                    "Traitement de données en temps réel",
+                    "Design responsive mobile",
+                    "Authentification utilisateur sécurisée",
+                    "Tableau de bord analytique personnalisé",
+                    "Intégration d'API tierce",
+                  ],
+                  de: [
+                    "Fortgeschrittene KI-Algorithmen",
+                    "Echtzeit-Datenverarbeitung",
+                    "Mobile-responsive Design",
+                    "Sichere Benutzerauthentifizierung",
+                    "Benutzerdefiniertes Analytics-Dashboard",
+                    "Integration von Drittanbieter-APIs",
+                  ],
+                },
+                client: {
+                  en: `${project.categories.en} Solutions`,
+                  fr: `Solutions ${project.categories.fr}`,
+                  de: `${project.categories.de} Lösungen`,
+                },
+                demoUrl: project.demoUrl,
+                githubLink:
+                  "https://github.com/yourusername/project-" + project.id,
+                thumbnail: project.thumbnail,
+                devicePreference: index === 0 ? "mobile" : "desktop",
+              };
+
+              const projectElement = document.createElement("div");
+              projectElement.className =
+                "project-card bg-white rounded-2xl overflow-hidden shadow-lg slide-up opacity-0";
+              projectElement.innerHTML = `
+                        <div class="relative h-56 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r ${project.color} flex items-center justify-center">
+                                <i class="${project.icon} text-white text-6xl"></i>
+                            </div>
+                            <div class="project-info absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 transform translate-y-10 opacity-0 transition-all duration-500">
+                                <div>
+                                    <h3 class="text-white text-xl font-bold" data-key="projects.${project.id}.techTitle">${project.categories[currentLang]}</h3>
+                                    <p class="text-gray-300 mt-2">${projectData[project.id].technologies.slice(0, 3).join(", ")}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2" data-key="projects.${project.id}.title">${project.titles[currentLang]}</h3>
+                            <p class="text-gray-600 mb-4" data-key="projects.${project.id}.description">${project.descriptions[currentLang]}</p>
+                            <a href="#" class="view-details text-purple-600 font-medium hover:text-purple-800" data-project="${project.id}" data-key="projects.viewDetails">${translations[currentLang]["projects.viewDetails"]}</a>
+                        </div>
+                    `;
+
+              projectsContainer.appendChild(projectElement);
+
+              // Add translations for new projects
+              translations.en[`projects.${project.id}.title`] =
+                project.titles.en;
+              translations.en[`projects.${project.id}.description`] =
+                project.descriptions.en;
+              translations.en[`projects.${project.id}.techTitle`] =
+                project.categories.en;
+
+              translations.fr[`projects.${project.id}.title`] =
+                project.titles.fr;
+              translations.fr[`projects.${project.id}.description`] =
+                project.descriptions.fr;
+              translations.fr[`projects.${project.id}.techTitle`] =
+                project.categories.fr;
+
+              translations.de[`projects.${project.id}.title`] =
+                project.titles.de;
+              translations.de[`projects.${project.id}.description`] =
+                project.descriptions.de;
+              translations.de[`projects.${project.id}.techTitle`] =
+                project.categories.de;
+
+              // Trigger animation
+              setTimeout(() => {
+                projectElement.classList.remove("opacity-0");
+              }, 50);
+
+              // Add event listener to the new "View Details" link
+              const viewDetailsLink =
+                projectElement.querySelector(".view-details");
+              viewDetailsLink.addEventListener("click", function (e) {
+                e.preventDefault();
+                const projectId = this.getAttribute("data-project");
+                showProjectDetails(projectId);
+                modal.classList.add("active");
+                document.body.style.overflow = "hidden";
+              });
+            });
+
+            // Disable button after loading
+            this.textContent =
+              translations[currentLang]["projects.loadMore"] + " ✓";
+            this.disabled = true;
+            this.classList.remove("hover:-translate-y-1");
+            this.classList.add("opacity-75");
+          });
+
+        // Form submission
+        document
+          .getElementById("contactForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const successMessages = {
+              en: "Thank you for your message! I will get back to you soon.",
+              fr: "Merci pour votre message ! Je vous répondrai bientôt.",
+              de: "Vielen Dank für Ihre Nachricht! Ich werde mich bald bei Ihnen melden.",
+            };
+            alert(successMessages[currentLang]);
+            this.reset();
+          });
+
+        // Optional: Add a button to open browser directly
+        const browserDemoBtn = document.createElement("button");
+        browserDemoBtn.innerHTML =
+          '<i class="fas fa-laptop-code mr-2"></i> Project Browser';
+        browserDemoBtn.className =
+          "fixed bottom-6 right-6 bg-gradient-to-r from-purple-600 to-blue-500 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition-all transform hover:-translate-y-1 z-40 shadow-xl";
+        browserDemoBtn.addEventListener("click", () => openBrowserDemo());
+        document.body.appendChild(browserDemoBtn);
+      });
+    </script>
+  </body>
+</html>
